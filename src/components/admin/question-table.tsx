@@ -74,6 +74,7 @@ export function QuestionTable({ questions }: QuestionTableProps) {
                   <Button
                     size="sm"
                     variant="destructive"
+                    className="bg-destructive text-white hover:bg-destructive/90"
                     disabled={isPending}
                     onClick={() => handleDelete(question.id)}
                   >
