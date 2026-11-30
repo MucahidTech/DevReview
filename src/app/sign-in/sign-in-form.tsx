@@ -18,7 +18,9 @@ export function SignInForm({ callbackUrl }: SignInFormProps) {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+        <CardTitle role="heading" aria-level={1}>
+          Sign In
+        </CardTitle>
         <CardDescription>Access the DevReview admin dashboard.</CardDescription>
       </CardHeader>
       <CardContent>

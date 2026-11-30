@@ -18,7 +18,7 @@ const baseQuestionSchema = z.object({
   options: z
     .array(z.string().min(1, "Option cannot be empty"))
     .length(4, "Each question must have exactly 4 options"),
-  correctAnswer: z.number().int().min(0, "Correct answer index must be non-negative"),
+  correctAnswer: z.coerce.number().int().min(0, "Correct answer index must be non-negative"),
   explanation: z.string().min(10, "Explanation must be at least 10 characters"),
   category: z.enum(QUESTION_CATEGORIES),
   difficulty: z.enum(QUESTION_DIFFICULTIES),
