@@ -41,5 +41,8 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !isCI,
     timeout: 120_000,
+    env: {
+      AUTH_TRUST_HOST: "true",
+    },
   },
 });
