@@ -1,0 +1,1926 @@
+[
+  {
+    "id": "Lydia-001",
+    "text": "What's the output?",
+    "codeSnippet": "function sayHi() {\n  console.log(name);\n  console.log(age);\n  var name = 'Muj';\n  let age = 21;\n}\n\nsayHi();",
+    "options": [
+      "Muj and undefined",
+      "Muj and ReferenceError",
+      "ReferenceError and 21",
+      "undefined and ReferenceError"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Variables declared with `var` are hoisted and initialized with `undefined`, so `name` logs `undefined`. Variables declared with `let` (and `const`) are also hoisted, but remain uninitialized in the Temporal Dead Zone (TDZ) until their declaration line, throwing a `ReferenceError` if accessed earlier.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-002",
+    "text": "What's the output?",
+    "codeSnippet": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1);\n}\n\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1);\n}",
+    "options": ["0 1 2 and 0 1 2", "0 1 2 and 3 3 3", "3 3 3 and 0 1 2"],
+    "correctAnswer": 2,
+    "explanation": "`var` is function-scoped, so all `setTimeout` callbacks share the same `i`, which equals `3` after the loop ends. `let` is block-scoped, creating a fresh `i` binding for each iteration (`0`, `1`, `2`).",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-003",
+    "text": "What's the output?",
+    "codeSnippet": "const shape = {\n  radius: 10,\n  diameter() {\n    return this.radius * 2;\n  },\n  perimeter: () => 2 * Math.PI * this.radius,\n};\n\nconsole.log(shape.diameter());\nconsole.log(shape.perimeter());",
+    "options": ["20 and 62.83185307179586", "20 and NaN", "20 and 63", "NaN and 63"],
+    "correctAnswer": 1,
+    "explanation": "`diameter` is a regular method, so `this` points to `shape` (`10 * 2 = 20`). `perimeter` is an arrow function, so it inherits `this` from the outer global scope where `this.radius` is `undefined`, resulting in `NaN`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-004",
+    "text": "What's the output?",
+    "codeSnippet": "+true;\n!'Muj';",
+    "options": ["1 and false", "false and NaN", "false and false"],
+    "correctAnswer": 0,
+    "explanation": "The unary `+` operator converts `true` to the number `1`. The string `'Muj'` is truthy, so negating it with `!` produces `false`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-005",
+    "text": "Which one is true?",
+    "codeSnippet": "const bird = {\n  size: 'small',\n};\n\nconst mouse = {\n  name: 'Mickey',\n  small: true,\n};",
+    "options": [
+      "mouse.bird.size is not valid",
+      "mouse[bird.size] is not valid",
+      "mouse[bird[\"size\"]] is not valid",
+      "All of them are valid"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`mouse` does not have a `bird` property, so `mouse.bird` evaluates to `undefined`, and accessing `.size` on `undefined` throws a `TypeError`. With bracket notation, `bird.size` evaluates to `'small'` first, so `mouse['small']` returns `true`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-006",
+    "text": "What's the output?",
+    "codeSnippet": "let c = { greeting: 'Hey!' };\nlet d;\n\nd = c;\nc.greeting = 'Hello';\nconsole.log(d.greeting);",
+    "options": ["Hello", "Hey!", "undefined", "ReferenceError", "TypeError"],
+    "correctAnswer": 0,
+    "explanation": "Objects are copied by reference, not by value. Both `c` and `d` point to the exact same object in memory, so updating `c.greeting` also updates `d.greeting` to `'Hello'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-007",
+    "text": "What's the output?",
+    "codeSnippet": "let a = 3;\nlet b = new Number(3);\nlet c = 3;\n\nconsole.log(a == b);\nconsole.log(a === b);\nconsole.log(b === c);",
+    "options": ["true false true", "false false true", "true false false", "false true true"],
+    "correctAnswer": 2,
+    "explanation": "`new Number(3)` creates a Number wrapper object rather than a primitive. Loose equality (`==`) converts types and compares values (`3 == 3` is `true`), while strict equality (`===`) checks both value and type, returning `false` when comparing a primitive number to an object.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-008",
+    "text": "What's the output?",
+    "codeSnippet": "class Chameleon {\n  static colorChange(newColor) {\n    this.newColor = newColor;\n    return this.newColor;\n  }\n\n  constructor({ newColor = 'green' } = {}) {\n    this.newColor = newColor;\n  }\n}\n\nconst freddie = new Chameleon({ newColor: 'purple' });\nconsole.log(freddie.colorChange('orange'));",
+    "options": ["orange", "purple", "green", "TypeError"],
+    "correctAnswer": 3,
+    "explanation": "`colorChange` is a `static` method, meaning it belongs to the `Chameleon` class itself rather than its instances. Calling `freddie.colorChange()` throws a `TypeError` because `freddie.colorChange` is `undefined`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-009",
+    "text": "What's the output?",
+    "codeSnippet": "let greeting;\ngreetign = {}; // Typo!\nconsole.log(greetign);",
+    "options": ["{}", "ReferenceError: greetign is not defined", "undefined"],
+    "correctAnswer": 0,
+    "explanation": "In non-strict mode, assigning a value to an undeclared variable automatically creates a property on the global object (`globalThis.greetign = {}`), so logging `greetign` outputs `{}`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-010",
+    "text": "What happens when we do this?",
+    "codeSnippet": "function bark() {\n  console.log('Woof!');\n}\n\nbark.animal = 'dog';",
+    "options": [
+      "Nothing, this is totally fine!",
+      "SyntaxError. You cannot add properties to a function this way.",
+      "\"Woof\" gets logged.",
+      "ReferenceError"
+    ],
+    "correctAnswer": 0,
+    "explanation": "In JavaScript, functions are first-class objects, so you can attach custom properties to them just like any regular object without causing an error.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-011",
+    "text": "What's the output?",
+    "codeSnippet": "function Person(firstName, lastName) {\n  this.firstName = firstName;\n  this.lastName = lastName;\n}\n\nconst member = new Person('Muj', 'Hadda');\nPerson.getFullName = function() {\n  return `${this.firstName} ${this.lastName}`;\n};\n\nconsole.log(member.getFullName());",
+    "options": ["TypeError", "SyntaxError", "Muj Hadda", "undefined undefined"],
+    "correctAnswer": 0,
+    "explanation": "`getFullName` was added directly to the `Person` constructor function, not to `Person.prototype`. Instances like `member` only inherit properties from `Person.prototype`, so `member.getFullName` is `undefined` and calling it throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-012",
+    "text": "What's the output?",
+    "codeSnippet": "function Person(firstName, lastName) {\n  this.firstName = firstName;\n  this.lastName = lastName;\n}\n\nconst Muj = new Person('Muj', 'Hadda');\nconst sarah = Person('Sarah', 'Smith');\n\nconsole.log(Muj);\nconsole.log(sarah);",
+    "options": [
+      "Person {firstName: \"Muj\", lastName: \"Hadda\"} and undefined",
+      "Person {firstName: \"Muj\", lastName: \"Hadda\"} and Person {firstName: \"Sarah\", lastName: \"Smith\"}",
+      "Person {firstName: \"Muj\", lastName: \"Hadda\"} and {}",
+      "Person {firstName: \"Muj\", lastName: \"Hadda\"} and ReferenceError"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Calling `Person` with `new` creates and returns a new object bound to `this`. Calling `Person` without `new` binds `this` to the global object and returns `undefined` because there is no explicit `return` statement.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-013",
+    "text": "What are the three phases of event propagation?",
+    "codeSnippet": "",
+    "options": [
+      "Target > Capturing > Bubbling",
+      "Bubbling > Target > Capturing",
+      "Target > Bubbling > Capturing",
+      "Capturing > Target > Bubbling"
+    ],
+    "correctAnswer": 3,
+    "explanation": "DOM events travel down from the root through ancestors to the element during the **Capturing** phase, reach the **Target** element itself, and then travel back up through ancestors during the **Bubbling** phase.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-014",
+    "text": "All object have prototypes.",
+    "codeSnippet": "",
+    "options": ["true", "false"],
+    "correctAnswer": 1,
+    "explanation": "Almost all objects have a prototype except the base object (`Object.prototype`)—and objects explicitly created with `Object.create(null)`—whose internal prototype (`[[Prototype]]`) is `null`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-015",
+    "text": "What's the output?",
+    "codeSnippet": "function sum(a, b) {\n  return a + b;\n}\n\nsum(1, '2');",
+    "options": ["NaN", "TypeError", "\"12\"", "3"],
+    "correctAnswer": 2,
+    "explanation": "When using `+` with a number and a string, JavaScript implicitly coerces the number `1` into the string `'1'` and concatenates them into `'12'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-016",
+    "text": "What's the output?",
+    "codeSnippet": "let number = 0;\nconsole.log(number++);\nconsole.log(++number);\nconsole.log(number);",
+    "options": ["1 1 2", "1 2 2", "0 2 2", "0 1 2"],
+    "correctAnswer": 2,
+    "explanation": "Postfix `number++` returns `0` first and then increments `number` to `1`. Prefix `++number` increments `number` to `2` first and then returns `2`. The final `console.log` prints `2`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-017",
+    "text": "What's the output?",
+    "codeSnippet": "function getPersonInfo(one, two, three) {\n  console.log(one);\n  console.log(two);\n  console.log(three);\n}\n\nconst person = 'Muj';\nconst age = 21;\n\ngetPersonInfo`${person} is ${age} years old`;",
+    "options": [
+      "\"Muj\" 21 [\"\", \" is \", \" years old\"]",
+      "[\"\", \" is \", \" years old\"] \"Muj\" 21",
+      "\"Muj\" [\"\", \" is \", \" years old\"] 21"
+    ],
+    "correctAnswer": 1,
+    "explanation": "In tagged template literals, the first parameter receives an array of the static string pieces (`['', ' is ', ' years old']`), and the subsequent parameters receive the evaluated interpolated values (`'Muj'` and `21`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-018",
+    "text": "What's the output?",
+    "codeSnippet": "function checkAge(data) {\n  if (data === { age: 18 }) {\n    console.log('You are an adult!');\n  } else if (data == { age: 18 }) {\n    console.log('You are still an adult.');\n  } else {\n    console.log(`Hmm.. You don't have an age I guess`);\n  }\n}\n\ncheckAge({ age: 18 });",
+    "options": [
+      "You are an adult!",
+      "You are still an adult.",
+      "Hmm.. You don't have an age I guess"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Objects are compared by memory reference, not by their contents. Each `{ age: 18 }` literal creates a distinct object in memory, so both `===` and `==` evaluate to `false`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-019",
+    "text": "What's the output?",
+    "codeSnippet": "function getAge(...args) {\n  console.log(typeof args);\n}\n\ngetAge(21);",
+    "options": ["\"number\"", "\"array\"", "\"object\"", "\"NaN\""],
+    "correctAnswer": 2,
+    "explanation": "The rest parameter `...args` collects arguments into an Array, and in JavaScript arrays are objects, so `typeof args` returns `'object'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-020",
+    "text": "What's the output?",
+    "codeSnippet": "function getAge() {\n  'use strict';\n  age = 21;\n  console.log(age);\n}\n\ngetAge();",
+    "options": ["21", "undefined", "ReferenceError", "TypeError"],
+    "correctAnswer": 2,
+    "explanation": "Strict mode (`'use strict'`) forbids creating accidental global variables. Assigning to an undeclared `age` variable throws a `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-021",
+    "text": "What's the value of `sum`?",
+    "codeSnippet": "const sum = eval('10*10+5');",
+    "options": ["105", "\"105\"", "TypeError", "\"10*10+5\""],
+    "correctAnswer": 0,
+    "explanation": "`eval()` parses and executes the string `'10*10+5'` as JavaScript code, returning the numeric result `105`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-022",
+    "text": "How long is cool_secret accessible?",
+    "codeSnippet": "sessionStorage.setItem('cool_secret', 123);",
+    "options": [
+      "Forever, the data doesn't get lost.",
+      "When the user closes the tab.",
+      "When the user closes the entire browser, not only the tab.",
+      "When the user shuts off their computer."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Unlike `localStorage`, data stored in `sessionStorage` lasts only for the page session and is cleared as soon as the browser tab or window is closed.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-023",
+    "text": "What's the output?",
+    "codeSnippet": "var num = 8;\nvar num = 10;\n\nconsole.log(num);",
+    "options": ["8", "10", "SyntaxError", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "Variables declared with `var` can be redeclared in the same scope without error, overwriting the previous value with `10`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-024",
+    "text": "What's the output?",
+    "codeSnippet": "const obj = { 1: 'a', 2: 'b', 3: 'c' };\nconst set = new Set([1, 2, 3, 4, 5]);\n\nobj.hasOwnProperty('1');\nobj.hasOwnProperty(1);\nset.has('1');\nset.has(1);",
+    "options": [
+      "false true false true",
+      "false true true true",
+      "true true false true",
+      "true true true true"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Object keys are automatically converted to strings, so both `'1'` and `1` match `'1'` (`true`, `true`). A `Set` preserves strict types, so it has the number `1` (`true`) but not the string `'1'` (`false`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-025",
+    "text": "What's the output?",
+    "codeSnippet": "const obj = { a: 'one', b: 'two', a: 'three' };\nconsole.log(obj);",
+    "options": [
+      "{ a: \"one\", b: \"two\" }",
+      "{ b: \"two\", a: \"three\" }",
+      "{ a: \"three\", b: \"two\" }",
+      "SyntaxError"
+    ],
+    "correctAnswer": 2,
+    "explanation": "When an object literal has duplicate keys, the later value overwrites the earlier one while keeping the key in its original position: `{ a: 'three', b: 'two' }`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-026",
+    "text": "The JavaScript global execution context creates two things for you: the global object, and the \"this\" keyword.",
+    "codeSnippet": "",
+    "options": ["true", "false", "it depends"],
+    "correctAnswer": 0,
+    "explanation": "When the JavaScript engine creates the global execution context, it sets up the global object (`window` in browsers, `global` in Node.js) and binds `this` to it.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-027",
+    "text": "What's the output?",
+    "codeSnippet": "for (let i = 1; i < 5; i++) {\n  if (i === 3) continue;\n  console.log(i);\n}",
+    "options": ["1 2", "1 2 3", "1 2 4", "1 3 4"],
+    "correctAnswer": 2,
+    "explanation": "The `continue` statement skips the rest of the current loop iteration when `i === 3`, so only `1`, `2`, and `4` are logged.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-028",
+    "text": "What's the output?",
+    "codeSnippet": "String.prototype.giveMujPizza = () => {\n  return 'Just give Muj pizza already!';\n};\n\nconst name = 'Muj';\n\nconsole.log(name.giveMujPizza())",
+    "options": [
+      "\"Just give Muj pizza already!\"",
+      "TypeError: not a function",
+      "SyntaxError",
+      "undefined"
+    ],
+    "correctAnswer": 0,
+    "explanation": "When accessing a method on a primitive string, JavaScript temporarily wraps it in a `String` object, giving it access to methods defined on `String.prototype`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-029",
+    "text": "What's the output?",
+    "codeSnippet": "const a = {};\nconst b = { key: 'b' };\nconst c = { key: 'c' };\n\na[b] = 123;\na[c] = 456;\n\nconsole.log(a[b]);",
+    "options": ["123", "456", "undefined", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "Object keys are converted to strings. Both `b` and `c` stringify to `'[object Object]'`, so `a[c] = 456` overwrites `a[b] = 123` on the exact same key.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-030",
+    "text": "What's the output?",
+    "codeSnippet": "const foo = () => console.log('First');\nconst bar = () => setTimeout(() => console.log('Second'));\nconst baz = () => console.log('Third');\n\nbar();\nfoo();\nbaz();",
+    "options": [
+      "First Second Third",
+      "First Third Second",
+      "Second First Third",
+      "Second Third First"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`setTimeout` schedules its callback in the macrotask queue to run only after the call stack is clear. Synchronous calls `foo()` and `baz()` run first, logging `'First'`, `'Third'`, and finally `'Second'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-031",
+    "text": "What is the event.target when clicking the button?",
+    "codeSnippet": "<div onclick=\"console.log('first div')\">\n  <div onclick=\"console.log('second div')\">\n    <button onclick=\"console.log('button')\">\n      Click!\n    </button>\n  </div>\n</div>",
+    "options": ["Outer div", "Inner div", "button", "An array of all nested elements."],
+    "correctAnswer": 2,
+    "explanation": "`event.target` always refers to the deepest nested element that originally triggered the event—in this case, the `button`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-032",
+    "text": "When you click the paragraph, what's the logged output?",
+    "codeSnippet": "<div onclick=\"console.log('div')\">\n  <p onclick=\"console.log('p')\">\n    Click here!\n  </p>\n</div>",
+    "options": ["p div", "div p", "p", "div"],
+    "correctAnswer": 0,
+    "explanation": "By default, event handlers execute during the bubbling phase from the innermost target element outward, logging `p` first and then `div`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-033",
+    "text": "What's the output?",
+    "codeSnippet": "const person = { name: 'Muj' };\n\nfunction sayHi(age) {\n  return `${this.name} is ${age}`;\n}\n\nconsole.log(sayHi.call(person, 21));\nconsole.log(sayHi.bind(person, 21));",
+    "options": [
+      "undefined is 21 Muj is 21",
+      "function function",
+      "Muj is 21 Muj is 21",
+      "Muj is 21 function"
+    ],
+    "correctAnswer": 3,
+    "explanation": "`.call()` invokes the function immediately with `this` bound to `person`, returning `'Muj is 21'`. `.bind()` returns a new bound function without calling it yet.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-034",
+    "text": "What's the output?",
+    "codeSnippet": "function sayHi() {\n  return (() => 0)();\n}\n\nconsole.log(typeof sayHi());",
+    "options": ["\"object\"", "\"number\"", "\"function\"", "\"undefined\""],
+    "correctAnswer": 1,
+    "explanation": "`sayHi()` immediately invokes the inner arrow function, which returns `0`. `typeof 0` is `'number'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-035",
+    "text": "Which of these values are falsy?",
+    "codeSnippet": "0;\nnew Number(0);\n('');\n(' ');\nnew Boolean(false);\nundefined;",
+    "options": [
+      "0, '', undefined",
+      "0, new Number(0), '', new Boolean(false), undefined",
+      "0, '', new Boolean(false), undefined",
+      "All of them are falsy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "JavaScript has only 8 falsy values (`false`, `0`, `-0`, `0n`, `''`, `null`, `undefined`, and `NaN`). Wrapper objects like `new Number(0)` and `new Boolean(false)`—as well as non-empty strings like `' '`—are always truthy.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-036",
+    "text": "What's the output?",
+    "codeSnippet": "console.log(typeof typeof 1);",
+    "options": ["\"number\"", "\"string\"", "\"object\"", "\"undefined\""],
+    "correctAnswer": 1,
+    "explanation": "`typeof 1` evaluates to the string `'number'`, and `typeof 'number'` evaluates to `'string'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-037",
+    "text": "What's the output?",
+    "codeSnippet": "const numbers = [1, 2, 3];\nnumbers[10] = 11;\nconsole.log(numbers);",
+    "options": [
+      "[1, 2, 3, null x 7, 11]",
+      "[1, 2, 3, 11]",
+      "[1, 2, 3, empty x 7, 11]",
+      "SyntaxError"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Assigning an element past the end of an array creates a sparse array with empty slots for the skipped indices (`[1, 2, 3, empty x 7, 11]`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-038",
+    "text": "What's the output?",
+    "codeSnippet": "(() => {\n  let x, y;\n  try {\n    throw new Error();\n  } catch (x) {\n    (x = 1), (y = 2);\n    console.log(x);\n  }\n  console.log(x);\n  console.log(y);\n})();",
+    "options": ["1 undefined 2", "undefined undefined undefined", "1 1 2", "1 undefined undefined"],
+    "correctAnswer": 0,
+    "explanation": "The `catch (x)` parameter creates a local block-scoped `x` that shadows the outer `x`. Assigning `x = 1` only modifies the inner `x`, while `y = 2` updates the outer `y`, leaving the outer `x` as `undefined`.",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-039",
+    "text": "Everything in JavaScript is either a...",
+    "codeSnippet": "",
+    "options": [
+      "primitive or object",
+      "function or object",
+      "trick question! only objects",
+      "number or object"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Every value in JavaScript is either one of the 7 primitive types (`string`, `number`, `bigint`, `boolean`, `undefined`, `symbol`, `null`) or an `object` (including functions and arrays).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-040",
+    "text": "What's the output?",
+    "codeSnippet": "[[0, 1], [2, 3]].reduce(\n  (acc, cur) => {\n    return acc.concat(cur);\n  },\n  [1, 2],\n);",
+    "options": ["[0, 1, 2, 3, 1, 2]", "[6, 1, 2]", "[1, 2, 0, 1, 2, 3]", "[1, 2, 6]"],
+    "correctAnswer": 2,
+    "explanation": "`reduce` starts with the initial accumulator `[1, 2]`, concatenates `[0, 1]` to get `[1, 2, 0, 1]`, and then concatenates `[2, 3]` to produce `[1, 2, 0, 1, 2, 3]`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-041",
+    "text": "What's the output?",
+    "codeSnippet": "!!null;\n!!'';\n!!1;",
+    "options": ["false true false", "false false true", "false true true", "true true false"],
+    "correctAnswer": 1,
+    "explanation": "Double negation (`!!`) converts a value to its boolean equivalent. Both `null` and `''` are falsy (`false`), while `1` is truthy (`true`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-042",
+    "text": "What does the `setInterval` method return in the browser?",
+    "codeSnippet": "setInterval(() => console.log('Hi'), 1000);",
+    "options": [
+      "a unique id",
+      "the amount of milliseconds specified",
+      "the passed function",
+      "undefined"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`setInterval()` returns a unique numeric ID that identifies the timer, which you can pass to `clearInterval()` later to stop it.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-043",
+    "text": "What does this return?",
+    "codeSnippet": "[...'Muj'];",
+    "options": [
+      "[\"L\", \"y\", \"d\", \"i\", \"a\"]",
+      "[\"Muj\"]",
+      "[[], \"Muj\"]",
+      "[[\"L\", \"y\", \"d\", \"i\", \"a\"]]"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Strings are iterable in JavaScript. Spreading `'Muj'` inside an array unpacks each character into its own array element.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-044",
+    "text": "What's the output?",
+    "codeSnippet": "function* generator(i) {\n  yield i;\n  yield i * 2;\n}\n\nconst gen = generator(10);\n\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);",
+    "options": ["[0, 10], [10, 20]", "20, 20", "10, 20", "0, 10 and 10, 20"],
+    "correctAnswer": 2,
+    "explanation": "The first `gen.next().value` pauses at the first `yield` and returns `10`. The second `gen.next().value` resumes execution and pauses at the second `yield`, returning `10 * 2` (`20`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-045",
+    "text": "What does this return?",
+    "codeSnippet": "const firstPromise = new Promise((res, rej) => {\n  setTimeout(res, 500, 'one');\n});\n\nconst secondPromise = new Promise((res, rej) => {\n  setTimeout(res, 100, 'two');\n});\n\nPromise.race([firstPromise, secondPromise]).then(res => console.log(res));",
+    "options": ["\"one\"", "\"two\"", "\"two\" \"one\"", "\"one\" \"two\""],
+    "correctAnswer": 1,
+    "explanation": "`Promise.race()` settles as soon as the first promise in the iterable resolves or rejects. `secondPromise` finishes in `100ms` (faster than `500ms`), so it logs `'two'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-046",
+    "text": "What's the output?",
+    "codeSnippet": "let person = { name: 'Muj' };\nconst members = [person];\nperson = null;\n\nconsole.log(members);",
+    "options": ["null", "[null]", "[{}]", "[{ name: \"Muj\" }]"],
+    "correctAnswer": 3,
+    "explanation": "`members[0]` stores a reference to the original `{ name: 'Muj' }` object. Reassigning the `person` variable to `null` only changes `person`'s reference and does not affect the element stored inside `members`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-047",
+    "text": "What's the output?",
+    "codeSnippet": "const person = {\n  name: 'Muj',\n  age: 21,\n};\n\nfor (const item in person) {\n  console.log(item);\n}",
+    "options": [
+      "{ name: \"Muj\" }, { age: 21 }",
+      "\"name\", \"age\"",
+      "\"Muj\", 21",
+      "[\"name\", \"Muj\"], [\"age\", 21]"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A `for...in` loop iterates over enumerable property keys (names) of an object, logging `'name'` and then `'age'`, not their values.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-048",
+    "text": "What's the output?",
+    "codeSnippet": "console.log(3 + 4 + '5');",
+    "options": ["\"345\"", "\"75\"", "12", "\"12\""],
+    "correctAnswer": 1,
+    "explanation": "`+` evaluates left-to-right. First, `3 + 4` adds two numbers to get `7`. Next, `7 + '5'` coerces `7` to `'7'` and concatenates it with `'5'`, producing `'75'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-049",
+    "text": "What's the value of `num`?",
+    "codeSnippet": "const num = parseInt('7*6', 10);",
+    "options": ["42", "\"42\"", "7", "NaN"],
+    "correctAnswer": 2,
+    "explanation": "`parseInt()` parses digits from the start of a string in base `10` and stops as soon as it encounters a character that cannot be part of a valid number (`'*'`), returning `7`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-050",
+    "text": "What's the output?",
+    "codeSnippet": "[1, 2, 3].map(num => {\n  if (typeof num === 'number') return;\n  return num * 2;\n});",
+    "options": ["[]", "[null, null, null]", "[undefined, undefined, undefined]", "[ 3 x empty ]"],
+    "correctAnswer": 2,
+    "explanation": "Each element (`1`, `2`, `3`) has `typeof num === 'number'`, so the callback hits `return;` without a value and returns `undefined` for each item, producing `[undefined, undefined, undefined]`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-051",
+    "text": "What's the output?",
+    "codeSnippet": "function getInfo(member, year) {\n  member.name = 'Muj';\n  year = '1998';\n}\n\nconst person = { name: 'Sarah' };\nconst birthYear = '1997';\n\ngetInfo(person, birthYear);\n\nconsole.log(person, birthYear);",
+    "options": [
+      "{ name: \"Muj\" }, \"1997\"",
+      "{ name: \"Sarah\" }, \"1998\"",
+      "{ name: \"Muj\" }, \"1998\"",
+      "{ name: \"Sarah\" }, \"1997\""
+    ],
+    "correctAnswer": 0,
+    "explanation": "Primitives like `'1997'` are passed by value, so reassigning `year = '1998'` inside the function does not change `birthYear`. Objects are passed by reference value, so mutating `member.name` updates `person.name` to `'Muj'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-052",
+    "text": "What's the output?",
+    "codeSnippet": "function greeting() {\n  throw 'Hello world!';\n}\n\nfunction sayHi() {\n  try {\n    const data = greeting();\n    console.log('It worked!', data);\n  } catch (e) {\n    console.log('Oh no an error:', e);\n  }\n}\n\nsayHi();",
+    "options": [
+      "It worked! Hello world!",
+      "Oh no an error: undefined",
+      "SyntaxError: can only throw Error objects",
+      "Oh no an error: Hello world!"
+    ],
+    "correctAnswer": 3,
+    "explanation": "JavaScript allows throwing any value (such as a string, number, or object), not just `Error` instances. The `catch` block receives `'Hello world!'` as `e` and logs it.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-053",
+    "text": "What's the output?",
+    "codeSnippet": "function Car() {\n  this.make = 'Lamborghini';\n  return { make: 'Maserati' };\n}\n\nconst myCar = new Car();\nconsole.log(myCar.make);",
+    "options": ["\"Lamborghini\"", "\"Maserati\"", "ReferenceError", "TypeError"],
+    "correctAnswer": 1,
+    "explanation": "If a constructor function explicitly returns an object, `new` returns that object instead of the newly created `this` object, so `myCar.make` is `'Maserati'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-054",
+    "text": "What's the output?",
+    "codeSnippet": "(() => {\n  let x = (y = 10);\n})();\n\nconsole.log(typeof x);\nconsole.log(typeof y);",
+    "options": [
+      "\"undefined\", \"number\"",
+      "\"number\", \"number\"",
+      "\"object\", \"number\"",
+      "\"number\", \"undefined\""
+    ],
+    "correctAnswer": 0,
+    "explanation": "`let x = (y = 10)` assigns `10` to an undeclared `y` (creating a global `y` in non-strict mode) and declares block-scoped `x` inside the IIFE. Outside the IIFE, `x` is out of scope (`'undefined'`), while `y` is a number (`'number'`).",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-055",
+    "text": "What's the output?",
+    "codeSnippet": "class Dog {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nDog.prototype.bark = function() {\n  console.log(`Woof I am ${this.name}`);\n};\n\nconst pet = new Dog('Mara');\n\npet.bark();\n\ndelete Dog.prototype.bark;\n\npet.bark();",
+    "options": [
+      "\"Woof I am Mara\", TypeError",
+      "\"Woof I am Mara\", \"Woof I am Mara\"",
+      "\"Woof I am Mara\", undefined",
+      "TypeError, TypeError"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The first `pet.bark()` succeeds and logs `'Woof I am Mara'`. Deleting `Dog.prototype.bark` removes it from the prototype chain, so the second `pet.bark()` tries to call `undefined` and throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-056",
+    "text": "What's the output?",
+    "codeSnippet": "const set = new Set([1, 1, 2, 3, 4]);\n\nconsole.log(set);",
+    "options": ["[1, 1, 2, 3, 4]", "[1, 2, 3, 4]", "{1, 1, 2, 3, 4}", "{1, 2, 3, 4}"],
+    "correctAnswer": 3,
+    "explanation": "A `Set` stores only unique values and automatically removes duplicates, resulting in a Set containing `{1, 2, 3, 4}`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-057",
+    "text": "What's the output?",
+    "codeSnippet": "// counter.js\nlet counter = 10;\nexport default counter;\n\n// index.js\nimport myCounter from './counter';\n\nmyCounter += 1;\n\nconsole.log(myCounter);",
+    "options": ["10", "11", "Error", "NaN"],
+    "correctAnswer": 2,
+    "explanation": "ES module imports are read-only live bindings in the importing module. Trying to reassign `myCounter += 1` throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-058",
+    "text": "What's the output?",
+    "codeSnippet": "const name = 'Muj';\nage = 21;\n\nconsole.log(delete name);\nconsole.log(delete age);",
+    "options": ["false, true", "\"Muj\", 21", "true, true", "undefined, undefined"],
+    "correctAnswer": 0,
+    "explanation": "Variables declared with `const`, `let`, or `var` cannot be deleted (`delete name` returns `false`). Assigning `age = 21` without a declaration creates a property on the global object, which `delete` can remove (`true`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-059",
+    "text": "What's the output?",
+    "codeSnippet": "const numbers = [1, 2, 3, 4, 5];\nconst [y] = numbers;\n\nconsole.log(y);",
+    "options": ["[[1, 2, 3, 4, 5]]", "[1, 2, 3, 4, 5]", "1", "[1]"],
+    "correctAnswer": 2,
+    "explanation": "Array destructuring `const [y] = numbers` extracts the first element of `numbers`, which is `1`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-060",
+    "text": "What's the output?",
+    "codeSnippet": "const user = { name: 'Muj', age: 21 };\nconst admin = { admin: true, ...user };\n\nconsole.log(admin);",
+    "options": [
+      "{ admin: true, user: { name: \"Muj\", age: 21 } }",
+      "{ admin: true, name: \"Muj\", age: 21 }",
+      "{ admin: true, user: [\"Muj\", 21] }",
+      "{ admin: true }"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Object spread (`...user`) copies `user`'s own enumerable properties directly into the new `admin` object, producing `{ admin: true, name: 'Muj', age: 21 }`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-061",
+    "text": "What's the output?",
+    "codeSnippet": "const person = { name: 'Muj' };\n\nObject.defineProperty(person, 'age', { value: 21 });\n\nconsole.log(person);\nconsole.log(Object.keys(person));",
+    "options": [
+      "{ name: \"Muj\", age: 21 }, [\"name\", \"age\"]",
+      "{ name: \"Muj\", age: 21 }, [\"name\"]",
+      "{ name: \"Muj\"}, [\"name\", \"age\"]",
+      "{ name: \"Muj\"}, [\"age\"]"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Properties added via `Object.defineProperty()` default to `enumerable: false` (and non-writable/non-configurable). `Object.keys()` only returns enumerable keys, so it returns `['name']` even though `age` is on `person`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-062",
+    "text": "What's the output?",
+    "codeSnippet": "const settings = {\n  username: 'MujHadda',\n  level: 19,\n  health: 90,\n};\n\nconst data = JSON.stringify(settings, ['level', 'health']);\nconsole.log(data);",
+    "options": [
+      "\"{\"level\":19, \"health\":90}\"",
+      "\"{\"username\": \"MujHadda\"}\"",
+      "\"[\"level\", \"health\"]\"",
+      "\"{\"username\": \"MujHadda\", \"level\":19, \"health\":90}\""
+    ],
+    "correctAnswer": 0,
+    "explanation": "Passing an array as the second argument (`replacer`) to `JSON.stringify()` acts as a whitelist of keys to include, omitting `'username'` and serializing only `'level'` and `'health'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-063",
+    "text": "What's the output?",
+    "codeSnippet": "let num = 10;\n\nconst increaseNumber = () => num++;\nconst increasePassedNumber = number => number++;\n\nconst num1 = increaseNumber();\nconst num2 = increasePassedNumber(num1);\n\nconsole.log(num1);\nconsole.log(num2);",
+    "options": ["10, 10", "10, 11", "11, 11", "11, 12"],
+    "correctAnswer": 0,
+    "explanation": "Postfix `++` returns the current value before incrementing. `increaseNumber()` returns `10` (and increments outer `num` to `11`). Passing `10` into `increasePassedNumber` also returns `10` before incrementing the local `number` parameter.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-064",
+    "text": "What's the output?",
+    "codeSnippet": "const value = { number: 10 };\n\nconst multiply = (x = { ...value }) => {\n  console.log((x.number *= 2));\n};\n\nmultiply();\nmultiply();\nmultiply(value);\nmultiply(value);",
+    "options": ["20, 40, 80, 160", "20, 40, 20, 40", "20, 20, 20, 40", "NaN, NaN, 20, 40"],
+    "correctAnswer": 2,
+    "explanation": "Default parameters are evaluated at call time, so the first two calls each create a fresh copy `{ number: 10 }` and log `20` and `20`. The third call mutates `value.number` to `20` and logs `20`, and the fourth doubles it again to `40`.",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-065",
+    "text": "What's the output?",
+    "codeSnippet": "[1, 2, 3, 4].reduce((x, y) => console.log(x, y));",
+    "options": [
+      "1 2 and 3 3 and 6 4",
+      "1 2 and 2 3 and 3 4",
+      "1 undefined and 2 undefined and 3 undefined and 4 undefined",
+      "1 2 and undefined 3 and undefined 4"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Without an initial value, the first call starts with `x = 1` and `y = 2`, logging `1 2` and returning `undefined` (the return value of `console.log`). Subsequent calls receive `undefined` as `x` and log `undefined 3` and `undefined 4`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-066",
+    "text": "With which constructor can we successfully extend the `Dog` class?",
+    "codeSnippet": "class Dog {\n  constructor(name) {\n    this.name = name;\n  }\n};\n\nclass Labrador extends Dog {\n  // 1\n  constructor(name, size) {\n    this.size = size;\n  }\n  // 2\n  constructor(name, size) {\n    super(name);\n    this.size = size;\n  }\n  // 3\n  constructor(size) {\n    super(name);\n    this.size = size;\n  }\n  // 4\n  constructor(name, size) {\n    this.name = name;\n    this.size = size;\n  }\n\n};",
+    "options": ["1", "2", "3", "4"],
+    "correctAnswer": 1,
+    "explanation": "In a subclass constructor, you must call `super(...)` before using `this`, and pass `name` to `super(name)` so `Dog`'s constructor initializes `this.name`. Option 2 accepts both `name` and `size` and calls `super(name)` first.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-067",
+    "text": "What's the output?",
+    "codeSnippet": "// index.js\nconsole.log('running index.js');\nimport { sum } from './sum.js';\nconsole.log(sum(1, 2));\n\n// sum.js\nconsole.log('running sum.js');\nexport const sum = (a, b) => a + b;",
+    "options": [
+      "running index.js, running sum.js, 3",
+      "running sum.js, running index.js, 3",
+      "running sum.js, 3, running index.js",
+      "running index.js, undefined, running sum.js"
+    ],
+    "correctAnswer": 1,
+    "explanation": "ES module `import` statements are hoisted and evaluated before the body of the importing module runs. Therefore, `sum.js` executes first (`'running sum.js'`), followed by `index.js` (`'running index.js'` and `3`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-068",
+    "text": "What's the output?",
+    "codeSnippet": "console.log(Number(2) === Number(2));\nconsole.log(Boolean(false) === Boolean(false));\nconsole.log(Symbol('foo') === Symbol('foo'));",
+    "options": ["true, true, false", "false, true, false", "true, false, true", "true, true, true"],
+    "correctAnswer": 0,
+    "explanation": "`Number(2)` and `Boolean(false)` return primitive values (`2 === 2` is `true`, `false === false` is `true`). Every `Symbol()` call creates a brand-new unique symbol even with the same description, so `Symbol('foo') === Symbol('foo')` is `false`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-069",
+    "text": "What's the output?",
+    "codeSnippet": "const name = 'Muj Hadda';\nconsole.log(name.padStart(13));\nconsole.log(name.padStart(2));",
+    "options": [
+      "\"Muj Hadda\", \"Muj Hadda\"",
+      "\" Muj Hadda\", \" Muj Hadda\" (\"[13x whitespace]Muj Hadda\", \"[2x whitespace]Muj Hadda\")",
+      "\" Muj Hadda\", \"Muj Hadda\" (\"[1x whitespace]Muj Hadda\", \"Muj Hadda\")",
+      "\"Muj Hadda\", \"Lyd\","
+    ],
+    "correctAnswer": 2,
+    "explanation": "`padStart(targetLength)` pads the beginning with spaces until the string reaches `targetLength`. `'Muj Hadda'` has length `12`, so `padStart(13)` adds 1 space, while `padStart(2)` leaves it unchanged because `2` is not greater than `12`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-070",
+    "text": "What's the output?",
+    "codeSnippet": "console.log('🥑' + '💻');",
+    "options": ["\"🥑💻\"", "257548", "A string containing their code points", "Error"],
+    "correctAnswer": 0,
+    "explanation": "The `+` operator concatenates the two strings `'🥑'` and `'💻'` directly into `'🥑💻'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-071",
+    "text": "How can we log the values that are commented out after the console.log statement?",
+    "codeSnippet": "function* startGame() {\n  const answer = yield 'Do you love JavaScript?';\n  if (answer !== 'Yes') {\n    return \"Oh wow... Guess we're done here\";\n  }\n  return 'JavaScript loves you back ❤️';\n}\n\nconst game = startGame();\nconsole.log(/* 1 */); // Do you love JavaScript?\nconsole.log(/* 2 */); // JavaScript loves you back ❤️",
+    "options": [
+      "game.next(\"Yes\").value and game.next().value",
+      "game.next.value(\"Yes\") and game.next.value()",
+      "game.next().value and game.next(\"Yes\").value",
+      "game.next.value() and game.next.value(\"Yes\")"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Calling `game.next().value` runs up to `yield 'Do you love JavaScript?'` and returns that prompt. Passing `'Yes'` into the next call (`game.next('Yes').value`) assigns `'Yes'` to `answer` and resumes until the final return value.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-072",
+    "text": "What's the output?",
+    "codeSnippet": "console.log(String.raw`Hello\\nworld`);",
+    "options": [
+      "Hello world!",
+      "Hello <br />&nbsp; &nbsp; &nbsp;`world`",
+      "Hello\\nworld",
+      "Hello\\n <br /> &nbsp; &nbsp; &nbsp;`world`"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`String.raw` is a tag function that preserves escape sequences like `\\n` literally without interpreting them as newlines.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-073",
+    "text": "What's the output?",
+    "codeSnippet": "async function getData() {\n  return await Promise.resolve('I made it!');\n}\n\nconst data = getData();\nconsole.log(data);",
+    "options": [
+      "\"I made it!\"",
+      "Promise {<resolved>: \"I made it!\"}",
+      "Promise {<pending>}",
+      "undefined"
+    ],
+    "correctAnswer": 2,
+    "explanation": "An `async` function always returns a `Promise`. Calling `getData()` starts the async work and immediately returns a pending `Promise` before it resolves, which is what `console.log(data)` logs.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-074",
+    "text": "What's the output?",
+    "codeSnippet": "function addToList(item, list) {\n  return list.push(item);\n}\n\nconst result = addToList('apple', ['banana']);\nconsole.log(result);",
+    "options": ["['apple', 'banana']", "2", "true", "undefined"],
+    "correctAnswer": 1,
+    "explanation": "Array `.push()` mutates the array and returns its new length (`2`), not the array itself.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-075",
+    "text": "What's the output?",
+    "codeSnippet": "const box = { x: 10, y: 20 };\n\nObject.freeze(box);\n\nconst shape = box;\nshape.x = 100;\n\nconsole.log(shape);",
+    "options": ["{ x: 100, y: 20 }", "{ x: 10, y: 20 }", "{ x: 100 }", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "`Object.freeze(box)` prevents adding, deleting, or changing existing properties on `box`. Since `shape` references the same frozen object, `shape.x = 100` fails silently (in non-strict mode) and `x` stays `10`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-076",
+    "text": "What's the output?",
+    "codeSnippet": "const { firstName: myName } = { firstName: 'Muj' };\n\nconsole.log(firstName);",
+    "options": ["\"Muj\"", "\"myName\"", "undefined", "ReferenceError"],
+    "correctAnswer": 3,
+    "explanation": "Destructuring `{ firstName: myName }` renames the `firstName` property into a local variable named `myName`—it does not create a `firstName` variable, so logging `firstName` throws a `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-077",
+    "text": "Is this a pure function?",
+    "codeSnippet": "function sum(a, b) {\n  return a + b;\n}",
+    "options": ["Yes", "No"],
+    "correctAnswer": 0,
+    "explanation": "Yes. A pure function always returns the same output for the same inputs and has no side effects (such as modifying external variables or I/O).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-078",
+    "text": "What is the output?",
+    "codeSnippet": "const add = () => {\n  const cache = {};\n  return num => {\n    if (num in cache) {\n      return `From cache! ${cache[num]}`;\n    } else {\n      const result = num + 10;\n      cache[num] = result;\n      return `Calculated! ${result}`;\n    }\n  };\n};\n\nconst addFunction = add();\nconsole.log(addFunction(10));\nconsole.log(addFunction(10));\nconsole.log(addFunction(5 * 2));",
+    "options": [
+      "Calculated! 20 Calculated! 20 Calculated! 20",
+      "Calculated! 20 From cache! 20 Calculated! 20",
+      "Calculated! 20 From cache! 20 From cache! 20",
+      "Calculated! 20 From cache! 20 Error"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The returned closure remembers `cache`. The first call with `10` computes `20` and caches it (`'Calculated! 20'`). The second call (`10`) and third call (`5 * 2`, which evaluates to `10`) both hit the cache (`'From cache! 20'`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-079",
+    "text": "What is the output?",
+    "codeSnippet": "const myLifeSummedUp = ['☕', '💻', '🍷', '🍫'];\n\nfor (let item in myLifeSummedUp) {\n  console.log(item);\n}\n\nfor (let item of myLifeSummedUp) {\n  console.log(item);\n}",
+    "options": [
+      "0 1 2 3 and \"☕\" \"💻\" \"🍷\" \"🍫\"",
+      "\"☕\" \"💻\" \"🍷\" \"🍫\" and \"☕\" \"💻\" \"🍷\" \"🍫\"",
+      "\"☕\" \"💻\" \"🍷\" \"🍫\" and 0 1 2 3",
+      "0 1 2 3 and {0: \"☕\", 1: \"💻\", 2: \"🍷\", 3: \"🍫\"}"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`for...in` loops over an array's enumerable property keys (its index strings `'0'`, `'1'`, `'2'`, `'3'`), whereas `for...of` iterates over the iterable's actual values (`'☕'`, `'💻'`, `'🍷'`, `'🍫'`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-080",
+    "text": "What is the output?",
+    "codeSnippet": "const list = [1 + 2, 1 * 2, 1 / 2];\nconsole.log(list);",
+    "options": [
+      "[\"1 + 2\", \"1 * 2\", \"1 / 2\"]",
+      "[\"12\", 2, 0.5]",
+      "[3, 2, 0.5]",
+      "[1, 1, 1]"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Each expression inside the array literal is evaluated first: `1 + 2` is `3`, `1 * 2` is `2`, and `1 / 2` is `0.5`, producing `[3, 2, 0.5]`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-081",
+    "text": "What is the output?",
+    "codeSnippet": "function sayHi(name) {\n  return `Hi there, ${name}`;\n}\n\nconsole.log(sayHi());",
+    "options": ["Hi there,", "Hi there, undefined", "Hi there, null", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "When a function parameter is omitted, it defaults to `undefined`, so `${name}` interpolates as `'undefined'` and logs `'Hi there, undefined'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-082",
+    "text": "What is the output?",
+    "codeSnippet": "var status = '😎';\n\nsetTimeout(() => {\n  const status = '😍';\n\n  const data = {\n    status: '🥑',\n    getStatus() {\n      return this.status;\n    },\n  };\n\n  console.log(data.getStatus());\n  console.log(data.getStatus.call(this));\n}, 0);",
+    "options": ["\"🥑\" and \"😍\"", "\"🥑\" and \"😎\"", "\"😍\" and \"😎\"", "\"😎\" and \"😎\""],
+    "correctAnswer": 1,
+    "explanation": "`data.getStatus()` calls `getStatus` as a method on `data`, so `this` is `data` (`'🥑'`). In `data.getStatus.call(this)`, the outer `setTimeout` callback is a regular function in non-strict mode where `this` is the global object, reading global `var status` (`'😎'`).",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-083",
+    "text": "What is the output?",
+    "codeSnippet": "const person = {\n  name: 'Muj',\n  age: 21,\n};\n\nlet city = person.city;\ncity = 'Amsterdam';\n\nconsole.log(person);",
+    "options": [
+      "{ name: \"Muj\", age: 21 }",
+      "{ name: \"Muj\", age: 21, city: \"Amsterdam\" }",
+      "{ name: \"Muj\", age: 21, city: undefined }",
+      "\"Amsterdam\""
+    ],
+    "correctAnswer": 0,
+    "explanation": "`person.city` is `undefined`, so `let city = undefined` copies a primitive value rather than linking to `person`. Reassigning `city = 'Amsterdam'` leaves `person` unchanged.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-084",
+    "text": "What is the output?",
+    "codeSnippet": "function checkAge(age) {\n  if (age < 18) {\n    const message = \"Sorry, you're too young.\";\n  } else {\n    const message = \"Yay! You're old enough!\";\n  }\n\n  return message;\n}\n\nconsole.log(checkAge(21));",
+    "options": [
+      "\"Sorry, you're too young.\"",
+      "\"Yay! You're old enough!\"",
+      "ReferenceError",
+      "undefined"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`const` is block-scoped to the `if` and `else` blocks (`{ ... }`), so `message` does not exist outside them and `return message` throws a `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-085",
+    "text": "What kind of information would get logged?",
+    "codeSnippet": "fetch('https://www.website.com/api/user/1')\n  .then(res => res.json())\n  .then(res => console.log(res));",
+    "options": [
+      "The result of the `fetch` method.",
+      "The result of the second invocation of the `fetch` method.",
+      "The result of the callback in the previous `.then()`.",
+      "It would always be undefined."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Each `.then()` receives the resolved value returned by the callback of the previous `.then()`—here, the parsed JSON result returned by `res.json()`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-086",
+    "text": "Which option is a way to set `hasName` equal to `true`, provided you cannot pass `true` as an argument?",
+    "codeSnippet": "function getName(name) {\n  const hasName = //\n}",
+    "options": ["!!name", "name", "new Boolean(name)", "name.length"],
+    "correctAnswer": 0,
+    "explanation": "`!!name` converts any truthy argument into a primitive boolean `true` (and falsy values into `false`). Passing `name` directly keeps the original value, and `new Boolean(name)` creates a wrapper object.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-087",
+    "text": "What's the output?",
+    "codeSnippet": "console.log('I want pizza'[0]);",
+    "options": ["\"\"\"", "\"I\"", "SyntaxError", "undefined"],
+    "correctAnswer": 1,
+    "explanation": "Bracket notation `[0]` accesses the first character of the string `'I want pizza'`, which is `'I'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-088",
+    "text": "What's the output?",
+    "codeSnippet": "function sum(num1, num2 = num1) {\n  console.log(num1 + num2);\n}\n\nsum(10);",
+    "options": ["NaN", "20", "ReferenceError", "undefined"],
+    "correctAnswer": 1,
+    "explanation": "A default parameter can reference earlier parameters. Since `num1` is `10` and `num2` is omitted, `num2` defaults to `10`, and `10 + 10` logs `20`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-089",
+    "text": "What's the output?",
+    "codeSnippet": "// module.js\nexport default () => 'Hello world';\nexport const name = 'Muj';\n\n// index.js\nimport * as data from './module';\n\nconsole.log(data);",
+    "options": [
+      "{ default: function default(), name: \"Muj\" }",
+      "{ default: function default() }",
+      "{ default: \"Hello world\", name: \"Muj\" }",
+      "Global object of `module.js`"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Namespace import (`import * as data`) creates an object containing `default` (the exported default function) along with each named export (`name: 'Muj'`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-090",
+    "text": "What's the output?",
+    "codeSnippet": "class Person {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nconst member = new Person('John');\nconsole.log(typeof member);",
+    "options": ["\"class\"", "\"function\"", "\"object\"", "\"string\""],
+    "correctAnswer": 2,
+    "explanation": "An instance created from a class with `new` is a regular object, so `typeof member` returns `'object'` (even though `typeof Person` itself is `'function'`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-091",
+    "text": "What's the output?",
+    "codeSnippet": "let newList = [1, 2, 3].push(4);\n\nconsole.log(newList.push(5));",
+    "options": ["[1, 2, 3, 4, 5]", "[1, 2, 3, 5]", "[1, 2, 3, 4]", "Error"],
+    "correctAnswer": 3,
+    "explanation": "`[1, 2, 3].push(4)` returns the new array length (`4`), not the array. Calling `.push(5)` on the number `4` throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-092",
+    "text": "What's the output?",
+    "codeSnippet": "function giveMujPizza() {\n  return 'Here is pizza!';\n}\n\nconst giveMujChocolate = () =>\n  \"Here's chocolate... now go hit the gym already.\";\n\nconsole.log(giveMujPizza.prototype);\nconsole.log(giveMujChocolate.prototype);",
+    "options": [
+      "{ constructor: ...} { constructor: ...}",
+      "{} { constructor: ...}",
+      "{ constructor: ...} {}",
+      "{ constructor: ...} undefined"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Regular functions have a `.prototype` object (containing a `constructor` property) because they can be used as constructors with `new`. Arrow functions cannot be used as constructors and have no `.prototype` property (`undefined`).",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-093",
+    "text": "What's the output?",
+    "codeSnippet": "const person = {\n  name: 'Muj',\n  age: 21,\n};\n\nfor (const [x, y] of Object.entries(person)) {\n  console.log(x, y);\n}",
+    "options": [
+      "name Muj and age 21",
+      "[\"name\", \"Muj\"] and [\"age\", 21]",
+      "[\"name\", \"age\"] and undefined",
+      "Error"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`Object.entries(person)` returns `[key, value]` pairs (`['name', 'Muj']` and `['age', 21]`). Destructuring `[x, y]` in `for...of` logs `'name' 'Muj'` and then `'age' 21`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-094",
+    "text": "What's the output?",
+    "codeSnippet": "function getItems(fruitList, ...args, favoriteFruit) {\n  return [...fruitList, ...args, favoriteFruit]\n}\n\ngetItems([\"banana\", \"apple\"], \"pear\", \"orange\")",
+    "options": [
+      "[\"banana\", \"apple\", \"pear\", \"orange\"]",
+      "[[\"banana\", \"apple\"], \"pear\", \"orange\"]",
+      "[\"banana\", \"apple\", [\"pear\"], \"orange\"]",
+      "SyntaxError"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A rest parameter (`...args`) must always be the last parameter in a function's parameter list. Placing `favoriteFruit` after `...args` causes a `SyntaxError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-095",
+    "text": "What's the output?",
+    "codeSnippet": "function nums(a, b) {\n  if (a > b) console.log('a is bigger');\n  else console.log('b is bigger');\n  return\n  a + b;\n}\n\nconsole.log(nums(4, 2));\nconsole.log(nums(1, 2));",
+    "options": [
+      "a is bigger, 6 and b is bigger, 3",
+      "a is bigger, undefined and b is bigger, undefined",
+      "undefined and undefined",
+      "SyntaxError"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Automatic Semicolon Insertion (ASI) places a semicolon right after `return` when `a + b` is on the next line, so the function returns `undefined`. It logs `'a is bigger'` then `undefined` for `(4, 2)`, and `'b is bigger'` then `undefined` for `(1, 2)`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-096",
+    "text": "What's the output?",
+    "codeSnippet": "class Person {\n  constructor() {\n    this.name = 'Muj';\n  }\n}\n\nPerson = class AnotherPerson {\n  constructor() {\n    this.name = 'Sarah';\n  }\n};\n\nconst member = new Person();\nconsole.log(member.name);",
+    "options": ["\"Muj\"", "\"Sarah\"", "Error: cannot redeclare Person", "SyntaxError"],
+    "correctAnswer": 1,
+    "explanation": "A class declaration binds `Person` like a `let` variable, so reassigning `Person = class AnotherPerson { ... }` is valid and points `Person` to the new class whose instances have `name = 'Sarah'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-097",
+    "text": "What's the output?",
+    "codeSnippet": "const info = {\n  [Symbol('a')]: 'b',\n};\n\nconsole.log(info);\nconsole.log(Object.keys(info));",
+    "options": [
+      "{Symbol('a'): 'b'} and [\"{Symbol('a')\"]",
+      "{} and []",
+      "{ a: \"b\" } and [\"a\"]",
+      "{Symbol('a'): 'b'} and []"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Symbol-keyed properties are non-enumerable for standard string-key methods like `Object.keys()`, which returns `[]`, while logging `info` still displays the symbol property.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-098",
+    "text": "What's the output?",
+    "codeSnippet": "const getList = ([x, ...y]) => [x, y]\nconst getUser = user => { name: user.name, age: user.age }\n\nconst list = [1, 2, 3, 4]\nconst user = { name: \"Muj\", age: 21 }\n\nconsole.log(getList(list))\nconsole.log(getUser(user))",
+    "options": [
+      "[1, [2, 3, 4]] and SyntaxError",
+      "[1, [2, 3, 4]] and { name: \"Muj\", age: 21 }",
+      "[1, 2, 3, 4] and { name: \"Muj\", age: 21 }",
+      "Error and { name: \"Muj\", age: 21 }"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`getList` destructures `1` into `x` and `[2, 3, 4]` into `y`, returning `[1, [2, 3, 4]]`. In `getUser`, `{ name: user.name, age: user.age }` without parentheses is parsed as a function block containing an invalid labeled statement (`name:`), causing a `SyntaxError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-099",
+    "text": "What's the output?",
+    "codeSnippet": "const name = 'Muj';\n\nconsole.log(name());",
+    "options": ["SyntaxError", "ReferenceError", "TypeError", "undefined"],
+    "correctAnswer": 2,
+    "explanation": "`name` holds the string `'Muj'`, which is not callable. Trying to invoke a non-function throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-100",
+    "text": "What's the value of output?",
+    "codeSnippet": "// 🎉✨ This is my 100th question! ✨🎉\n\nconst output = `${[] && 'Im'}possible!\nYou should${'' && `n't`} see a therapist after so much JavaScript lol`;",
+    "options": [
+      "possible! You should see a therapist after so much JavaScript lol",
+      "Impossible! You should see a therapist after so much JavaScript lol",
+      "possible! You shouldn't see a therapist after so much JavaScript lol",
+      "Impossible! You shouldn't see a therapist after so much JavaScript lol"
+    ],
+    "correctAnswer": 1,
+    "explanation": "An empty array `[]` is truthy, so `[] && 'Im'` evaluates to `'Im'`, forming `'Impossible!'`. An empty string `''` is falsy, so `'' && \"n't\"` short-circuits to `''`, leaving `'You should see a therapist...'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-101",
+    "text": "What's the value of output?",
+    "codeSnippet": "const one = false || {} || null;\nconst two = null || false || '';\nconst three = [] || 0 || true;\n\nconsole.log(one, two, three);",
+    "options": ["false null []", "null \"\" true", "{} \"\" []", "null null true"],
+    "correctAnswer": 2,
+    "explanation": "The `||` operator returns the first truthy operand, or the last operand if all are falsy: `one` is `{}` (truthy), `two` is `''` (last falsy), and `three` is `[]` (truthy).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-102",
+    "text": "What's the value of output?",
+    "codeSnippet": "const myPromise = () => Promise.resolve('I have resolved!');\n\nfunction firstFunction() {\n  myPromise().then(res => console.log(res));\n  console.log('second');\n}\n\nasync function secondFunction() {\n  console.log(await myPromise());\n  console.log('second');\n}\n\nfirstFunction();\nsecondFunction();",
+    "options": [
+      "I have resolved!, second and I have resolved!, second",
+      "second, I have resolved! and second, I have resolved!",
+      "I have resolved!, second and second, I have resolved!",
+      "second, I have resolved! and I have resolved!, second"
+    ],
+    "correctAnswer": 3,
+    "explanation": "In `firstFunction()`, `.then()` queues a microtask, so `'second'` logs first and `'I have resolved!'` logs when the microtask runs. In `secondFunction()`, `await` pauses the async function until the promise resolves, logging `'I have resolved!'` before `'second'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-103",
+    "text": "What's the value of output?",
+    "codeSnippet": "const set = new Set();\n\nset.add(1);\nset.add('Muj');\nset.add({ name: 'Muj' });\n\nfor (let item of set) {\n  console.log(item + 2);\n}",
+    "options": [
+      "3, NaN, NaN",
+      "3, 7, NaN",
+      "3, Muj2, [object Object]2",
+      "\"12\", Muj2, [object Object]2"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`1 + 2` adds numbers to get `3`. `'Muj' + 2` coerces `2` to `'2'` and yields `'Muj2'`. `{ name: 'Muj' } + 2` stringifies the object to `'[object Object]'` and yields `'[object Object]2'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-104",
+    "text": "What's its value?",
+    "codeSnippet": "Promise.resolve(5);",
+    "options": ["5", "Promise {<pending>: 5}", "Promise {<fulfilled>: 5}", "Error"],
+    "correctAnswer": 2,
+    "explanation": "`Promise.resolve(5)` returns a `Promise` object that is already fulfilled (`<fulfilled>`) with the resolved value `5`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-105",
+    "text": "What's its value?",
+    "codeSnippet": "function compareMembers(person1, person2 = person) {\n  if (person1 !== person2) {\n    console.log('Not the same!');\n  } else {\n    console.log('They are the same!');\n  }\n}\n\nconst person = { name: 'Muj' };\n\ncompareMembers(person);",
+    "options": ["Not the same!", "They are the same!", "ReferenceError", "SyntaxError"],
+    "correctAnswer": 1,
+    "explanation": "Both `person1` and the default value of `person2` hold a reference to the same `person` object in memory, so `person1 !== person2` is `false` and `'They are the same!'` is logged.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-106",
+    "text": "What's its value?",
+    "codeSnippet": "const colorConfig = {\n  red: true,\n  blue: false,\n  green: true,\n  black: true,\n  yellow: false,\n};\n\nconst colors = ['pink', 'red', 'blue'];\n\nconsole.log(colorConfig.colors[1]);",
+    "options": ["true", "false", "undefined", "TypeError"],
+    "correctAnswer": 3,
+    "explanation": "`colorConfig` has no property named `colors`, so `colorConfig.colors` evaluates to `undefined`. Attempting to index `[1]` on `undefined` throws a `TypeError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-107",
+    "text": "What's its value?",
+    "codeSnippet": "console.log('❤️' === '❤️');",
+    "options": ["true", "false"],
+    "correctAnswer": 0,
+    "explanation": "Strings are compared character-by-character by their code units. Both strings have the exact same character sequence, so `===` returns `true`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-108",
+    "text": "Which of these methods modifies the original array?",
+    "codeSnippet": "const emojis = ['✨', '🥑', '😍'];\n\nemojis.map(x => x + '✨');\nemojis.filter(x => x !== '🥑');\nemojis.find(x => x !== '🥑');\nemojis.reduce((acc, cur) => acc + '✨');\nemojis.slice(1, 2, '✨');\nemojis.splice(1, 2, '✨');",
+    "options": ["All of them", "map reduce slice splice", "map slice splice", "splice"],
+    "correctAnswer": 3,
+    "explanation": "Among these methods, only `.splice()` mutates the array in place. `.map()`, `.filter()`, and `.slice()` return new values/arrays without modifying the original array, while `.find()` and `.reduce()` only read from it.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-109",
+    "text": "What's the output?",
+    "codeSnippet": "const food = ['🍕', '🍫', '🥑', '🍔'];\nconst info = { favoriteFood: food[0] };\n\ninfo.favoriteFood = '🍝';\n\nconsole.log(food);",
+    "options": [
+      "['🍕', '🍫', '🥑', '🍔']",
+      "['🍝', '🍫', '🥑', '🍔']",
+      "['🍝', '🍕', '🍫', '🥑', '🍔']",
+      "ReferenceError"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`food[0]` is a primitive string (`'🍕'`), so `info.favoriteFood` copies the string value rather than linking to the array slot. Changing `info.favoriteFood` does not modify `food`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-110",
+    "text": "What does this method do?",
+    "codeSnippet": "JSON.parse();",
+    "options": [
+      "Parses JSON to a JavaScript value",
+      "Parses a JavaScript object to JSON",
+      "Parses any JavaScript value to JSON",
+      "Parses JSON to a JavaScript object only"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`JSON.parse()` parses a valid JSON string and converts it into the corresponding JavaScript value (such as an object, array, number, string, boolean, or `null`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-111",
+    "text": "What's the output?",
+    "codeSnippet": "let name = 'Muj';\n\nfunction getName() {\n  console.log(name);\n  let name = 'Sarah';\n}\n\ngetName();",
+    "options": ["Muj", "Sarah", "undefined", "ReferenceError"],
+    "correctAnswer": 3,
+    "explanation": "Because `let name = 'Sarah'` is declared inside `getName()`, that local `name` shadows the outer `name` and is in the Temporal Dead Zone before its declaration line, so accessing it in `console.log(name)` throws a `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-112",
+    "text": "What's the output?",
+    "codeSnippet": "function* generatorOne() {\n  yield ['a', 'b', 'c'];\n}\n\nfunction* generatorTwo() {\n  yield* ['a', 'b', 'c'];\n}\n\nconst one = generatorOne();\nconst two = generatorTwo();\n\nconsole.log(one.next().value);\nconsole.log(two.next().value);",
+    "options": ["a and a", "a and undefined", "['a', 'b', 'c'] and a", "a and ['a', 'b', 'c']"],
+    "correctAnswer": 2,
+    "explanation": "`yield ['a', 'b', 'c']` yields the whole array at once, whereas `yield* ['a', 'b', 'c']` delegates to the array's iterator and yields its elements one by one, starting with `'a'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-113",
+    "text": "What's the output?",
+    "codeSnippet": "console.log(`${(x => x)('I love')} to program`);",
+    "options": [
+      "I love to program",
+      "undefined to program",
+      "${(x => x)('I love') to program",
+      "TypeError"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The immediately invoked arrow function `(x => x)('I love')` returns `'I love'`, which is interpolated into the template literal to produce `'I love to program'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-114",
+    "text": "What will happen?",
+    "codeSnippet": "let config = {\n  alert: setInterval(() => {\n    console.log('Alert!');\n  }, 1000),\n};\n\nconfig = null;",
+    "options": [
+      "The `setInterval` callback won't be invoked",
+      "The `setInterval` callback gets invoked once",
+      "The `setInterval` callback will still be called every second",
+      "We never invoked `config.alert()`, config is `null`"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Setting `config = null` only drops that variable reference to the object; the active interval timer remains registered in the runtime until `clearInterval()` is called, so `'Alert!'` continues logging every second.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-115",
+    "text": "Which method(s) will return the value `'Hello world!'`?",
+    "codeSnippet": "const myMap = new Map();\nconst myFunc = () => 'greeting';\n\nmyMap.set(myFunc, 'Hello world!');\n\n//1\nmyMap.get('greeting');\n//2\nmyMap.get(myFunc);\n//3\nmyMap.get(() => 'greeting');",
+    "options": ["1", "2", "2 and 3", "All of them"],
+    "correctAnswer": 1,
+    "explanation": "`Map` keys are matched by identity/reference (`SameValueZero`). Only `myMap.get(myFunc)` passes the exact same function reference stored as the key; `'greeting'` is a string, and `() => 'greeting'` creates a different function instance.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-116",
+    "text": "What's the output?",
+    "codeSnippet": "const person = {\n  name: 'Muj',\n  age: 21,\n};\n\nconst changeAge = (x = { ...person }) => (x.age += 1);\nconst changeAgeAndName = (x = { ...person }) => {\n  x.age += 1;\n  x.name = 'Sarah';\n};\n\nchangeAge(person);\nchangeAgeAndName();\n\nconsole.log(person);",
+    "options": [
+      "{name: \"Sarah\", age: 22}",
+      "{name: \"Sarah\", age: 23}",
+      "{name: \"Muj\", age: 22}",
+      "{name: \"Muj\", age: 23}"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`changeAge(person)` mutates `person.age` to `22`. `changeAgeAndName()` is called with no arguments, so `x` defaults to a shallow copy `{ ...person }` and mutating `x` does not affect `person`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-117",
+    "text": "Which of the following options will return `6`?",
+    "codeSnippet": "function sumValues(x, y, z) {\n  return x + y + z;\n}",
+    "options": [
+      "sumValues([...1, 2, 3])",
+      "sumValues([...[1, 2, 3]])",
+      "sumValues(...[1, 2, 3])",
+      "sumValues([1, 2, 3])"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`sumValues(...[1, 2, 3])` spreads the array elements as three individual arguments (`1`, `2`, `3`), returning `1 + 2 + 3 = 6`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-118",
+    "text": "What's the output?",
+    "codeSnippet": "let num = 1;\nconst list = ['🥳', '🤠', '🥰', '🤪'];\n\nconsole.log(list[(num += 1)]);",
+    "options": ["🤠", "🥰", "SyntaxError", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "`num += 1` increments `num` from `1` to `2` and evaluates to `2`. `list[2]` is `'🥰'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-119",
+    "text": "What's the output?",
+    "codeSnippet": "const person = {\n  firstName: 'Muj',\n  lastName: 'Hadda',\n  pet: {\n    name: 'Mara',\n    breed: 'Dutch Tulip Hound',\n  },\n  getFullName() {\n    return `${this.firstName} ${this.lastName}`;\n  },\n};\n\nconsole.log(person.pet?.name);\nconsole.log(person.pet?.family?.name);\nconsole.log(person.getFullName?.());\nconsole.log(member.getLastName?.());",
+    "options": [
+      "undefined undefined undefined undefined",
+      "Mara undefined Muj Hadda ReferenceError",
+      "Mara null Muj Hadda null",
+      "null ReferenceError null ReferenceError"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Optional chaining (`?.`) short-circuits to `undefined` when a property is `null` or `undefined` (`person.pet?.family?.name` -> `undefined`), while valid properties/methods evaluate normally (`'Mara'` and `'Muj Hadda'`). However, `member` was never declared, so `member.getLastName?.()` throws a `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-120",
+    "text": "What's the output?",
+    "codeSnippet": "const groceries = ['banana', 'apple', 'peanuts'];\n\nif (groceries.indexOf('banana')) {\n  console.log('We have to buy bananas!');\n} else {\n  console.log(`We don't have to buy bananas!`);\n}",
+    "options": ["We have to buy bananas!", "We don't have to buy bananas", "undefined", "1"],
+    "correctAnswer": 1,
+    "explanation": "`'banana'` is at index `0`. Because `0` is a falsy value in JavaScript, `if (0)` takes the `else` branch and logs `\"We don't have to buy bananas!\"`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+
+  {
+    "id": "Lydia-121",
+    "text": "What's the output?",
+    "codeSnippet": "const config = {\n  languages: [],\n  set language(lang) {\n    return this.languages.push(lang);\n  },\n};\n\nconsole.log(config.language);",
+    "options": ["function language(lang) { this.languages.push(lang }", "0", "[]", "undefined"],
+    "correctAnswer": 3,
+    "explanation": "`language` is a `setter` property with no corresponding `getter`. Reading a setter-only property always evaluates to `undefined`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-122",
+    "text": "What's the output?",
+    "codeSnippet": "const name = 'Muj Hadda';\n\nconsole.log(!typeof name === 'object');\nconsole.log(!typeof name === 'string');",
+    "options": ["false true", "true false", "false false", "true true"],
+    "correctAnswer": 2,
+    "explanation": "Logical NOT (`!`) has higher operator precedence than `===`. `typeof name` evaluates to `'string'` (truthy), so `!typeof name` becomes `false`, and comparing `false` to `'object'` or `'string'` yields `false` in both cases.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-123",
+    "text": "What's the output?",
+    "codeSnippet": "const add = x => y => z => {\n  console.log(x, y, z);\n  return x + y + z;\n};\n\nadd(4)(5)(6);",
+    "options": ["4 5 6", "6 5 4", "4 function function", "undefined undefined 6"],
+    "correctAnswer": 0,
+    "explanation": "This is a curried chain of arrow functions. Each call supplies the next parameter (`x = 4`, `y = 5`, `z = 6`), and the innermost function accesses `x` and `y` via lexical closure scope, logging `4 5 6`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-124",
+    "text": "What's the output?",
+    "codeSnippet": "async function* range(start, end) {\n  for (let i = start; i <= end; i++) {\n    yield Promise.resolve(i);\n  }\n}\n\n(async () => {\n  const gen = range(1, 3);\n  for await (const item of gen) {\n    console.log(item);\n  }\n})();",
+    "options": [
+      "Promise {1} Promise {2} Promise {3}",
+      "Promise {<pending>} Promise {<pending>} Promise {<pending>}",
+      "1 2 3",
+      "undefined undefined undefined"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Async generators and `for await...of` automatically unwrap yielded promises, so `item` receives each resolved value (`1`, `2`, `3`) rather than a `Promise` object.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-125",
+    "text": "What's the output?",
+    "codeSnippet": "const myFunc = ({ x, y, z }) => {\n  console.log(x, y, z);\n};\n\nmyFunc(1, 2, 3);",
+    "options": [
+      "1 2 3",
+      "{1: 1} {2: 2} {3: 3}",
+      "{ 1: undefined } undefined undefined",
+      "undefined undefined undefined"
+    ],
+    "correctAnswer": 3,
+    "explanation": "`myFunc` destructures a single object parameter `{ x, y, z }`. Passing `1` as the first argument destructures properties `x`, `y`, and `z` from the number `1`, all of which are `undefined`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-126",
+    "text": "What's the output?",
+    "codeSnippet": "function getFine(speed, amount) {\n  const formattedSpeed = new Intl.NumberFormat('en-US', {\n    style: 'unit',\n    unit: 'mile-per-hour'\n  }).format(speed);\n\n  const formattedAmount = new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD'\n  }).format(amount);\n\n  return `The driver drove ${formattedSpeed} and has to pay ${formattedAmount}`;\n}\n\nconsole.log(getFine(130, 300))",
+    "options": [
+      "The driver drove 130 and has to pay 300",
+      "The driver drove 130 mph and has to pay $300.00",
+      "The driver drove undefined and has to pay undefined",
+      "The driver drove 130.00 and has to pay 300.00"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`Intl.NumberFormat('en-US', ...)` formats `130` with `unit: 'mile-per-hour'` as `'130 mph'` and formats `300` with `currency: 'USD'` as `'$300.00'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-127",
+    "text": "What's the output?",
+    "codeSnippet": "const spookyItems = ['👻', '🎃', '🕸'];\n({ item: spookyItems[3] } = { item: '💀' });\n\nconsole.log(spookyItems);",
+    "options": [
+      "[\"👻\", \"🎃\", \"🕸\"]",
+      "[\"👻\", \"🎃\", \"🕸\", \"💀\"]",
+      "[\"👻\", \"🎃\", \"🕸\", { item: \"💀\" }]",
+      "[\"👻\", \"🎃\", \"🕸\", \"[object Object]\"]"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Destructuring assignment can target any valid assignment target, including an array index (`spookyItems[3]`). It extracts `'💀'` from `item` and assigns it to index `3` of `spookyItems`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-128",
+    "text": "What's the output?",
+    "codeSnippet": "const name = 'Muj Hadda';\nconst age = 21;\n\nconsole.log(Number.isNaN(name));\nconsole.log(Number.isNaN(age));\n\nconsole.log(isNaN(name));\nconsole.log(isNaN(age));",
+    "options": [
+      "true false true false",
+      "true false false false",
+      "false false true false",
+      "false true false true"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`Number.isNaN()` checks strictly if a value is the actual `NaN` value without type coercion (`false` for both `'Muj Hadda'` and `21`). Global `isNaN()` first converts its argument to a number (`Number('Muj Hadda')` becomes `NaN`), returning `true` for `name` and `false` for `age`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-129",
+    "text": "What's the output?",
+    "codeSnippet": "const randomValue = 21;\n\nfunction getInfo() {\n  console.log(typeof randomValue);\n  const randomValue = 'Muj Hadda';\n}\n\ngetInfo();",
+    "options": ["\"number\"", "\"string\"", "undefined", "ReferenceError"],
+    "correctAnswer": 3,
+    "explanation": "The local `const randomValue` inside `getInfo()` shadows the outer variable across the entire function scope. Accessing it before its declaration—even with `typeof`—triggers a Temporal Dead Zone `ReferenceError`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-130",
+    "text": "What's the output?",
+    "codeSnippet": "const myPromise = Promise.resolve('Woah some cool data');\n\n(async () => {\n  try {\n    console.log(await myPromise);\n  } catch {\n    throw new Error(`Oops didn't work`);\n  } finally {\n    console.log('Oh finally!');\n  }\n})();",
+    "options": [
+      "Woah some cool data",
+      "Oh finally!",
+      "Woah some cool data Oh finally!",
+      "Oops didn't work Oh finally!"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`await myPromise` resolves to `'Woah some cool data'`, so `try` logs it and skips `catch`. The `finally` block always executes afterward and logs `'Oh finally!'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-131",
+    "text": "What's the output?",
+    "codeSnippet": "const emojis = ['🥑', ['✨', '✨', ['🍕', '🍕']]];\n\nconsole.log(emojis.flat(1));",
+    "options": [
+      "['🥑', ['✨', '✨', ['🍕', '🍕']]]",
+      "['🥑', '✨', '✨', ['🍕', '🍕']]",
+      "['🥑', ['✨', '✨', '🍕', '🍕']]",
+      "['🥑', '✨', '✨', '🍕', '🍕']"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`.flat(1)` flattens nested arrays up to a depth of `1` level, unwrapping the outer inner array `['✨', '✨', ['🍕', '🍕']]` while leaving the deeper `['🍕', '🍕']` nested.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-132",
+    "text": "What's the output?",
+    "codeSnippet": "class Counter {\n  constructor() {\n    this.count = 0;\n  }\n\n  increment() {\n    this.count++;\n  }\n}\n\nconst counterOne = new Counter();\ncounterOne.increment();\ncounterOne.increment();\n\nconst counterTwo = counterOne;\ncounterTwo.increment();\n\nconsole.log(counterOne.count);",
+    "options": ["0", "1", "2", "3"],
+    "correctAnswer": 3,
+    "explanation": "`counterTwo = counterOne` copies the reference to the exact same `Counter` instance in memory. Calling `.increment()` twice on `counterOne` and once on `counterTwo` brings `count` to `3`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-133",
+    "text": "What's the output?",
+    "codeSnippet": "const myPromise = Promise.resolve(Promise.resolve('Promise'));\n\nfunction funcOne() {\n  setTimeout(() => console.log('Timeout 1!'), 0);\n  myPromise.then(res => res).then(res => console.log(`${res} 1!`));\n  console.log('Last line 1!');\n}\n\nasync function funcTwo() {\n  const res = await myPromise;\n  console.log(`${res} 2!`)\n  setTimeout(() => console.log('Timeout 2!'), 0);\n  console.log('Last line 2!');\n}\n\nfuncOne();\nfuncTwo();",
+    "options": [
+      "Promise 1! Last line 1! Promise 2! Last line 2! Timeout 1! Timeout 2!",
+      "Last line 1! Timeout 1! Promise 1! Last line 2! Promise2! Timeout 2!",
+      "Last line 1! Promise 2! Last line 2! Promise 1! Timeout 1! Timeout 2!",
+      "Timeout 1! Promise 1! Last line 1! Promise 2! Timeout 2! Last line 2!"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Synchronous code runs first (`'Last line 1!'`). Next, microtasks drain in queue order: `await myPromise` resumes `funcTwo` (`'Promise 2!'`, `'Last line 2!'`), followed by the second `.then` of `funcOne` (`'Promise 1!'`). Finally, macrotasks run in order (`'Timeout 1!'`, `'Timeout 2!'`).",
+    "category": "JS Quirks",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Lydia-134",
+    "text": "How can we invoke `sum` in `sum.js` from `index.js?`",
+    "codeSnippet": "// sum.js\nexport default function sum(x) {\n  return x + x;\n}\n\n// index.js\nimport * as sum from './sum';",
+    "options": [
+      "sum(4)",
+      "sum.sum(4)",
+      "sum.default(4)",
+      "Default aren't imported with `*`, only named exports"
+    ],
+    "correctAnswer": 2,
+    "explanation": "When using a namespace import (`import * as sum`), the module's default export is attached under the `.default` property of the namespace object, so you call `sum.default(4)`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-135",
+    "text": "What's the output?",
+    "codeSnippet": "const handler = {\n  set: () => console.log('Added a new property!'),\n  get: () => console.log('Accessed a property!'),\n};\n\nconst person = new Proxy({}, handler);\n\nperson.name = 'Muj';\nperson.name;",
+    "options": [
+      "Added a new property!",
+      "Accessed a property!",
+      "Added a new property! Accessed a property!",
+      "Nothing gets logged"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A `Proxy` intercepts operations using its `handler` traps. Setting `person.name = 'Muj'` triggers the `set` trap (`'Added a new property!'`), and reading `person.name` triggers the `get` trap (`'Accessed a property!'`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-136",
+    "text": "Which of the following will modify the `person` object?",
+    "codeSnippet": "const person = { name: 'Muj Hadda' };\n\nObject.seal(person);",
+    "options": [
+      "person.name = \"Evan Bacon\"",
+      "person.age = 21",
+      "delete person.name",
+      "Object.assign(person, { age: 21 })"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`Object.seal()` prevents adding new properties or deleting existing ones, while still allowing values of existing writable properties (`person.name`) to be modified.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-137",
+    "text": "Which of the following will modify the `person` object?",
+    "codeSnippet": "const person = {\n  name: 'Muj Hadda',\n  address: {\n    street: '100 Main St',\n  },\n};\n\nObject.freeze(person);",
+    "options": [
+      "person.name = \"Evan Bacon\"",
+      "delete person.address",
+      "person.address.street = \"101 Main St\"",
+      "person.pet = { name: \"Mara\" }"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`Object.freeze()` performs only a shallow freeze on direct properties. Nested objects like `person.address` remain mutable unless frozen separately, so `person.address.street = '101 Main St'` succeeds.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-138",
+    "text": "What's the output?",
+    "codeSnippet": "const add = x => x + x;\n\nfunction myFunc(num = 2, value = add(num)) {\n  console.log(num, value);\n}\n\nmyFunc();\nmyFunc(3);",
+    "options": ["2 4 and 3 6", "2 NaN and 3 NaN", "2 Error and 3 6", "2 4 and 3 Error"],
+    "correctAnswer": 0,
+    "explanation": "Default parameter expressions are evaluated left-to-right at call time. `myFunc()` uses `num = 2` and `value = add(2)` (`2 4`); `myFunc(3)` uses `num = 3` and `value = add(3)` (`3 6`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-139",
+    "text": "What's the output?",
+    "codeSnippet": "class Counter {\n  #number = 10\n\n  increment() {\n    this.#number++\n  }\n\n  getNum() {\n    return this.#number\n  }\n}\n\nconst counter = new Counter()\ncounter.increment()\n\nconsole.log(counter.#number)",
+    "options": ["10", "11", "undefined", "SyntaxError"],
+    "correctAnswer": 3,
+    "explanation": "Private class fields prefixed with `#` are strictly encapsulated inside the class body. Referencing `counter.#number` outside `Counter` causes a `SyntaxError`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-140",
+    "text": "What's missing?",
+    "codeSnippet": "const teams = [\n  { name: 'Team 1', members: ['Paul', 'Lisa'] },\n  { name: 'Team 2', members: ['Laura', 'Tim'] },\n];\n\nfunction* getMembers(members) {\n  for (let i = 0; i < members.length; i++) {\n    yield members[i];\n  }\n}\n\nfunction* getTeams(teams) {\n  for (let i = 0; i < teams.length; i++) {\n    // ✨ SOMETHING IS MISSING HERE ✨\n  }\n}\n\nconst obj = getTeams(teams);\nobj.next(); // { value: \"Paul\", done: false }\nobj.next(); // { value: \"Lisa\", done: false }",
+    "options": [
+      "yield getMembers(teams[i].members)",
+      "yield* getMembers(teams[i].members)",
+      "return getMembers(teams[i].members)",
+      "return yield getMembers(teams[i].members)"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`yield*` delegates iteration to the inner `getMembers(...)` generator so that `getTeams` yields each individual member name one by one instead of yielding the generator object itself.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-141",
+    "text": "What's the output?",
+    "codeSnippet": "const person = {\n  name: 'Muj Hadda',\n  hobbies: ['coding'],\n};\n\nfunction addHobby(hobby, hobbies = person.hobbies) {\n  hobbies.push(hobby);\n  return hobbies;\n}\n\naddHobby('running', []);\naddHobby('dancing');\naddHobby('baking', person.hobbies);\n\nconsole.log(person.hobbies);",
+    "options": [
+      "[\"coding\"]",
+      "[\"coding\", \"dancing\"]",
+      "[\"coding\", \"dancing\", \"baking\"]",
+      "[\"coding\", \"running\", \"dancing\", \"baking\"]"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The first call pushes `'running'` into a separate empty array `[]`. The second call omits `hobbies`, defaulting to `person.hobbies` and pushing `'dancing'`. The third call explicitly passes `person.hobbies` and pushes `'baking'`, resulting in `['coding', 'dancing', 'baking']`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-142",
+    "text": "What's the output?",
+    "codeSnippet": "class Bird {\n  constructor() {\n    console.log(\"I'm a bird. 🦢\");\n  }\n}\n\nclass Flamingo extends Bird {\n  constructor() {\n    console.log(\"I'm pink. 🌸\");\n    super();\n  }\n}\n\nconst pet = new Flamingo();",
+    "options": [
+      "I'm pink. 🌸",
+      "I'm pink. 🌸 I'm a bird. 🦢",
+      "I'm a bird. 🦢 I'm pink. 🌸",
+      "Nothing, we didn't call any method"
+    ],
+    "correctAnswer": 1,
+    "explanation": "`Flamingo`'s constructor runs `'I'm pink. 🌸'` first, and then `super()` invokes `Bird`'s constructor, which logs `'I'm a bird. 🦢'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-143",
+    "text": "Which of the options result(s) in an error?",
+    "codeSnippet": "const emojis = ['🎄', '🎅🏼', '🎁', '⭐'];\n\n/* 1 */ emojis.push('🦌');\n/* 2 */ emojis.splice(0, 2);\n/* 3 */ emojis = [...emojis, '🥂'];\n/* 4 */ emojis.length = 0;",
+    "options": ["1", "1 and 2", "3 and 4", "3"],
+    "correctAnswer": 3,
+    "explanation": "`const` prevents reassigning the variable binding (`emojis = ...` in line 3 throws a `TypeError`), but the array it points to can still be mutated via `.push()`, `.splice()`, or `.length = 0`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-144",
+    "text": "What do we need to add to the `person` object to get `[\"Muj Hadda\", 21]` as the output of `[...person]`?",
+    "codeSnippet": "const person = {\n  name: \"Muj Hadda\",\n  age: 21\n}\n\n[...person] // [\"Muj Hadda\", 21]",
+    "options": [
+      "Nothing, object are iterable by default",
+      "*[Symbol.iterator]() { for (let x in this) yield* this[x] }",
+      "*[Symbol.iterator]() { yield* Object.values(this) }",
+      "*[Symbol.iterator]() { for (let x in this) yield this }"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Plain objects are not iterable by default. Defining a generator method at `[Symbol.iterator]` that delegates with `yield* Object.values(this)` yields each property value (`'Muj Hadda'` and `21`) when spread.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-145",
+    "text": "What's the output?",
+    "codeSnippet": "let count = 0;\nconst nums = [0, 1, 2, 3];\n\nnums.forEach(num => {\n\tif (num) count += 1\n})\n\nconsole.log(count)",
+    "options": ["1", "2", "3", "4"],
+    "correctAnswer": 2,
+    "explanation": "`0` is falsy, so `if (num)` is skipped on the first element and executes for the three truthy numbers (`1`, `2`, `3`), leaving `count` at `3`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-146",
+    "text": "What's the output?",
+    "codeSnippet": "function getFruit(fruits) {\n\tconsole.log(fruits?.[1]?.[1])\n}\n\ngetFruit([['🍊', '🍌'], ['🍍']])\ngetFruit()\ngetFruit([['🍍'], ['🍊', '🍌']])",
+    "options": ["null, undefined, 🍌", "[], null, 🍌", "[], [], 🍌", "undefined, undefined, 🍌"],
+    "correctAnswer": 3,
+    "explanation": "Optional chaining (`?.`) safely returns `undefined` if any step is nullish or missing: `['🍍'][1]` is `undefined`, calling `getFruit()` with `fruits = undefined` short-circuits to `undefined`, and `['🍊', '🍌'][1]` is `'🍌'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-147",
+    "text": "What's the output?",
+    "codeSnippet": "class Calc {\n\tconstructor() {\n\t\tthis.count = 0 \n\t}\n\n\tincrease() {\n\t\tthis.count++\n\t}\n}\n\nconst calc = new Calc()\nnew Calc().increase()\n\nconsole.log(calc.count)",
+    "options": ["0", "1", "undefined", "ReferenceError"],
+    "correctAnswer": 0,
+    "explanation": "`new Calc().increase()` creates a separate throwaway `Calc` instance and increments its own `count`. The original `calc` instance is untouched, so `calc.count` remains `0`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-148",
+    "text": "What's the output?",
+    "codeSnippet": "const user = {\n\temail: \"e@mail.com\",\n\tpassword: \"12345\"\n}\n\nconst updateUser = ({ email, password }) => {\n\tif (email) {\n\t\tObject.assign(user, { email })\n\t}\n\n\tif (password) {\n\t\tuser.password = password\n\t}\n\n\treturn user\n}\n\nconst updatedUser = updateUser({ email: \"new@email.com\" })\n\nconsole.log(updatedUser === user)",
+    "options": ["false", "true", "TypeError", "ReferenceError"],
+    "correctAnswer": 1,
+    "explanation": "`Object.assign(user, ...)` mutates the existing `user` object in place and returns that same reference, so `updatedUser` and `user` point to the exact same object (`true`).",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-149",
+    "text": "What's the output?",
+    "codeSnippet": "const fruit = ['🍌', '🍊', '🍎']\n\nfruit.slice(0, 1)\nfruit.splice(0, 1)\nfruit.unshift('🍇')\n\nconsole.log(fruit)",
+    "options": [
+      "['🍌', '🍊', '🍎']",
+      "['🍊', '🍎']",
+      "['🍇', '🍊', '🍎']",
+      "['🍇', '🍌', '🍊', '🍎']"
+    ],
+    "correctAnswer": 2,
+    "explanation": "`.slice(0, 1)` returns a new array without modifying `fruit`. `.splice(0, 1)` mutates `fruit` by removing `'🍌'` (`['🍊', '🍎']`), and `.unshift('🍇')` adds `'🍇'` to the front, yielding `['🍇', '🍊', '🍎']`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-150",
+    "text": "What's the output?",
+    "codeSnippet": "const animals = {};\nlet dog = { emoji: '🐶' }\nlet cat = { emoji: '🐈' }\n\nanimals[dog] = { ...dog, name: \"Mara\" }\nanimals[cat] = { ...cat, name: \"Sara\" }\n\nconsole.log(animals[dog])",
+    "options": [
+      "{ emoji: \"🐶\", name: \"Mara\" }",
+      "{ emoji: \"🐈\", name: \"Sara\" }",
+      "undefined",
+      "ReferenceError"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Plain objects convert non-symbol keys to strings. Both `dog` and `cat` stringify to `'[object Object]'`, so `animals[cat]` overwrites `animals[dog]` with `{ emoji: '🐈', name: 'Sara' }`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-151",
+    "text": "What's the output?",
+    "codeSnippet": "const user = {\n\temail: \"my@email.com\",\n\tupdateEmail: email => {\n\t\tthis.email = email\n\t}\n}\n\nuser.updateEmail(\"new@email.com\")\nconsole.log(user.email)",
+    "options": ["my@email.com", "new@email.com", "undefined", "ReferenceError"],
+    "correctAnswer": 0,
+    "explanation": "`updateEmail` is an arrow function, so it does not bind `this` to `user`; instead, `this` refers to the outer enclosing scope. Thus `user.email` stays `'my@email.com'`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-152",
+    "text": "What's the output?",
+    "codeSnippet": "const promise1 = Promise.resolve('First')\nconst promise2 = Promise.resolve('Second')\nconst promise3 = Promise.reject('Third')\nconst promise4 = Promise.resolve('Fourth')\n\nconst runPromises = async () => {\n\tconst res1 = await Promise.all([promise1, promise2])\n\tconst res2  = await Promise.all([promise3, promise4])\n\treturn [res1, res2]\n}\n\nrunPromises()\n\t.then(res => console.log(res))\n\t.catch(err => console.log(err))",
+    "options": [
+      "[['First', 'Second'], ['Fourth']]",
+      "[['First', 'Second'], ['Third', 'Fourth']]",
+      "[['First', 'Second']]",
+      "'Third'"
+    ],
+    "correctAnswer": 3,
+    "explanation": "`Promise.all()` fails fast as soon as any promise in the array rejects. Because `promise3` rejects with `'Third'`, `runPromises()` rejects with `'Third'`, which is caught and logged by `.catch()`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Lydia-153",
+    "text": "What should the value of `method` be to log `{ name: \"Muj\", age: 22 }`?",
+    "codeSnippet": "const keys = [\"name\", \"age\"]\nconst values = [\"Muj\", 22]\n\nconst method = /* ?? */\nObject[method](keys.map((_, i) => {\n\treturn [keys[i], values[i]]\n})) // { name: \"Muj\", age: 22 }",
+    "options": ["entries", "values", "fromEntries", "forEach"],
+    "correctAnswer": 2,
+    "explanation": "`Object.fromEntries()` converts an array of `[key, value]` pairs (`[['name', 'Muj'], ['age', 22]]`) back into a plain object `{ name: 'Muj', age: 22 }`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-154",
+    "text": "What's the output?",
+    "codeSnippet": "const createMember = ({ email, address = {}}) => {\n\tconst validEmail = /.+\\@.+\\..+/.test(email)\n\tif (!validEmail) throw new Error(\"Valid email pls\")\n\n\treturn {\n\t\temail,\n\t\taddress: address ? address : null\n\t}\n}\n\nconst member = createMember({ email: \"my@email.com\" })\nconsole.log(member)",
+    "options": [
+      "{ email: \"my@email.com\", address: null }",
+      "{ email: \"my@email.com\" }",
+      "{ email: \"my@email.com\", address: {} }",
+      "{ email: \"my@email.com\", address: undefined }"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Because `address` is omitted, it defaults to `{}`. An empty object `{}` is truthy in JavaScript, so `address ? address : null` evaluates to `{}`.",
+    "category": "JS Quirks",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Lydia-155",
+    "text": "What's the output?",
+    "codeSnippet": "let randomValue = { name: \"Muj\" }\nrandomValue = 23\n\nif (!typeof randomValue === \"string\") {\n\tconsole.log(\"It's not a string!\")\n} else {\n\tconsole.log(\"Yay it's a string!\")\n}",
+    "options": ["It's not a string!", "Yay it's a string!", "TypeError", "undefined"],
+    "correctAnswer": 1,
+    "explanation": "Because `!` has higher precedence than `===`, `!typeof randomValue` evaluates first: `typeof 23` is `'number'` (truthy), so `!('number')` is `false`. Since `false === 'string'` is `false`, the `else` branch runs and logs `'Yay it's a string!'`.",
+    "category": "JS Quirks",
+    "difficulty": "medium"
+  }
+]
