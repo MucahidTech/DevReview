@@ -25,7 +25,10 @@ export async function fetchQuizQuestions(input: FetchQuizQuestionsInput) {
   }
 
   try {
-    const questions = await questionService.findRandom(parsed.data.count, parsed.data.category);
+    const questions = await questionService.findRandomWithStatic(
+      parsed.data.count,
+      parsed.data.category,
+    );
     return { success: true as const, data: questions };
   } catch (error) {
     console.error("fetchQuizQuestions failed:", error);

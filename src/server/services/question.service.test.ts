@@ -170,12 +170,13 @@ describe("QuestionService", () => {
   });
 
   describe("count", () => {
-    it("returns count without filters", async () => {
-      prisma.question.count.mockResolvedValue(6);
+    it("returns count without filters including static questions", async () => {
+      vi.mocked(prisma.question.count).mockResolvedValue(6);
 
       const result = await service.count();
 
-      expect(result).toBe(6);
+      // 6 from database + 155 from Lydia's static questions
+      expect(result).toBe(161);
       expect(prisma.question.count).toHaveBeenCalledWith({ where: undefined });
     });
 
