@@ -12,11 +12,10 @@
 
 <br />
 
-<!-- TODO: Add a demo GIF or screenshot here -->
-<!-- <img src="./docs/screenshots/demo.gif" alt="DevReview Demo" width="100%" /> -->
-
 <p align="center">
-  <em>Challenge yourself with deep technical questions. Learn from detailed explanations. Track your progress.</em>
+  <img src="./docs/screenshots/demo.gif" alt="DevReview End-to-End Demo" width="100%" />
+  <br />
+  <em>End-to-end demo: browse categories, take a quiz, answer questions, and see your results.</em>
 </p>
 
 </div>
@@ -51,6 +50,46 @@ Whether you're preparing for a technical interview, refreshing your knowledge of
 - 🧪 **Layered Testing** — Unit, component, integration, E2E, and a11y tests.
 - 🛡️ **Quality Gates** — ESLint, Prettier, TypeScript strict mode, Husky, and commitlint.
 - 🚀 **CI/CD** — GitHub Actions runs lint, type-check, tests, and E2E on every PR.
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="./docs/screenshots/landing-page.png" alt="Landing Page" width="100%" />
+  <br />
+  <em>Landing page with hero section and category cards showing live question counts.</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/quiz-question.png" alt="Quiz Question" width="100%" />
+  <br />
+  <em>Interactive question card with Shiki syntax highlighting and instant feedback.</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/quiz-results.png" alt="Quiz Results" width="70%" />
+  <br />
+  <em>Quiz results screen with score and restart option.</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/admin-dashboard.png" alt="Admin Dashboard" width="100%" />
+  <br />
+  <em>Admin dashboard with live stats (total questions, categories, difficulties).</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/admin-questions.png" alt="Admin Questions Table" width="100%" />
+  <br />
+  <em>Admin questions table with edit and delete actions.</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/admin-add-question.png" alt="Admin Add Question" width="80%" />
+  <br />
+  <em>Question creation form with validation and code snippet support.</em>
+</p>
 
 ---
 
