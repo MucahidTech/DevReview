@@ -35,7 +35,15 @@ export function QuestionTable({ questions }: QuestionTableProps) {
 
   if (questions.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground">No questions yet. Create your first question.</p>
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-12 text-center">
+        <h3 className="text-lg font-semibold">No questions yet</h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Get started by creating your first question.
+        </p>
+        <Link href="/admin/questions/new" className={cn(buttonVariants(), "mt-4")}>
+          Create Question
+        </Link>
+      </div>
     );
   }
 
@@ -74,6 +82,7 @@ export function QuestionTable({ questions }: QuestionTableProps) {
                   <Button
                     size="sm"
                     variant="destructive"
+                    className="bg-destructive text-white hover:bg-destructive/90"
                     disabled={isPending}
                     onClick={() => handleDelete(question.id)}
                   >

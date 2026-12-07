@@ -2,6 +2,8 @@ import "server-only";
 import type { PrismaClient, Question } from "@prisma/client";
 import { shuffle } from "@/lib/quiz/shuffle";
 import prisma from "@/lib/prisma";
+import lydiaQuestions from "@/data/questions/lydia.json";
+import type { QuizQuestion } from "@/lib/quiz/types";
 
 export interface CreateQuestionData {
   text: string;
@@ -49,6 +51,41 @@ export class QuestionService {
     return shuffled.slice(0, Math.min(count, shuffled.length));
   }
 
+  async findRandomWithStatic(count: number, category?: string): Promise<QuizQuestion[]> {
+    const filteredStatic = category
+      ? lydiaQuestions.filter((q) => q.category === category)
+      : lydiaQuestions;
+
+    const where = category ? { category } : undefined;
+    const dbQuestions = await this.prisma.question.findMany({ where });
+
+    const allQuestions: QuizQuestion[] = [
+      ...filteredStatic.map((q) => ({
+        id: q.id,
+        text: q.text,
+        codeSnippet: q.codeSnippet ?? null,
+        options: q.options,
+        correctAnswer: q.correctAnswer,
+        explanation: q.explanation,
+        category: q.category,
+        difficulty: q.difficulty,
+      })),
+      ...dbQuestions.map((q) => ({
+        id: q.id,
+        text: q.text,
+        codeSnippet: q.codeSnippet,
+        options: q.options,
+        correctAnswer: q.correctAnswer,
+        explanation: q.explanation,
+        category: q.category,
+        difficulty: q.difficulty,
+      })),
+    ];
+
+    const shuffled = shuffle(allQuestions);
+    return shuffled.slice(0, Math.min(count, shuffled.length));
+  }
+
   async create(data: CreateQuestionData): Promise<Question> {
     return this.prisma.question.create({ data });
   }
@@ -69,9 +106,15 @@ export class QuestionService {
     if (filters?.category) where.category = filters.category;
     if (filters?.difficulty) where.difficulty = filters.difficulty;
 
-    return this.prisma.question.count({
+    const dbCount = await this.prisma.question.count({
       where: Object.keys(where).length > 0 ? where : undefined,
     });
+
+    const staticCount = filters?.category
+      ? lydiaQuestions.filter((q) => q.category === filters.category).length
+      : lydiaQuestions.length;
+
+    return dbCount + staticCount;
   }
 
   async findAll() {

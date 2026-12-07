@@ -11,3 +11,14 @@ export interface QuizResult {
   percentage: number;
   answers: QuizAnswer[];
 }
+
+export interface QuizQuestion {
+  id: string;
+  text: string;
+  codeSnippet: string | null;
+  options: string[];
+  correctAnswer: number;
+  explanation: string;
+  category: string;
+  difficulty: string;
+}

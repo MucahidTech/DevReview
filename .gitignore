@@ -11,6 +11,11 @@
 # testing
 /coverage
 
+# e2e testing
+playwright/.auth/
+playwright-report/
+test-results/
+
 # next.js
 /.next/
 /out/
@@ -28,8 +33,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Keep the example file
+!.env.example
 
 # vercel
 .vercel

@@ -4,11 +4,11 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import {
   createQuestionSchema,
   QUESTION_CATEGORIES,
   QUESTION_DIFFICULTIES,
-  type CreateQuestionInput,
 } from "@/lib/validations/question";
 import { createQuestionAction, updateQuestionAction } from "@/server/actions/admin.actions";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,13 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+type QuestionFormInput = z.input<typeof createQuestionSchema>;
+type QuestionFormOutput = z.output<typeof createQuestionSchema>;
+
 interface QuestionFormProps {
   mode: "create" | "edit";
   questionId?: string;
-  defaultValues?: Partial<CreateQuestionInput>;
+  defaultValues?: Partial<QuestionFormInput>;
 }
 
 export function QuestionForm({ mode, questionId, defaultValues }: QuestionFormProps) {
@@ -27,7 +30,7 @@ export function QuestionForm({ mode, questionId, defaultValues }: QuestionFormPr
   const [isPending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const form = useForm<CreateQuestionInput>({
+  const form = useForm<QuestionFormInput, unknown, QuestionFormOutput>({
     resolver: zodResolver(createQuestionSchema),
     defaultValues: {
       text: defaultValues?.text ?? "",
@@ -46,7 +49,7 @@ export function QuestionForm({ mode, questionId, defaultValues }: QuestionFormPr
     formState: { errors },
   } = form;
 
-  function onSubmit(values: CreateQuestionInput) {
+  function onSubmit(values: QuestionFormOutput) {
     setServerError(null);
     startTransition(async () => {
       const result =
@@ -89,7 +92,7 @@ export function QuestionForm({ mode, questionId, defaultValues }: QuestionFormPr
             <input
               type="radio"
               value={index}
-              {...register("correctAnswer", { valueAsNumber: true })}
+              {...register("correctAnswer")}
               aria-label={`Mark option ${index + 1} as correct`}
             />
             <Input {...register(`options.${index}` as const)} placeholder={`Option ${index + 1}`} />
